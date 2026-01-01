@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - PropertyFlow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Role-based visibility */
+        body[data-role="landlord"] .admin-only {
+            display: none !important;
+        }
+
+        body[data-role="admin"] .landlord-only {
+            display: none !important;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+        }
+
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            padding: 1.5rem;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Main */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        /* View Toggle */
+        .view-toggle {
+            display: flex;
+            background: #f3f4f6;
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-btn.active {
+            background: white;
+            color: #111827;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .stat-trend {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-trend.up { color: #059669; }
+        .stat-trend.down { color: #dc2626; }
+
+        /* Calendar Section */
+        .calendar-section {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .calendar-nav h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .nav-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .calendar-filters {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 0.875rem;
+            color: #374151;
+        }
+
+        /* Calendar Grid */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: 150px repeat(7, 1fr);
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .calendar-row {
+            display: contents;
+        }
+
+        .calendar-cell {
+            padding: 0.75rem;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+            min-height: 80px;
+        }
+
+        .calendar-cell:last-child {
+            border-right: none;
+        }
+
+        .calendar-header-cell {
+            background: #f9fafb;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem 0.75rem;
+            text-align: center;
+            min-height: auto;
+        }
+
+        .property-cell {
+            background: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.25rem;
+        }
+
+        .property-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .property-type {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .day-number {
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Booking Block */
+        .booking-block {
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .booking-block:hover {
+            transform: scale(1.02);
+        }
+
+        .booking-block.airbnb {
+            background: #fee2e2;
+            border-left: 3px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .booking-block.booking-com {
+            background: #dbeafe;
+            border-left: 3px solid #2563eb;
+            color: #1e40af;
+        }
+
+        .booking-block.direct {
+            background: #d1fae5;
+            border-left: 3px solid #10b981;
+            color: #065f46;
+        }
+
+        .booking-block.blocked {
+            background: #f3f4f6;
+            border-left: 3px solid #6b7280;
+            color: #374151;
+        }
+
+        .booking-guest {
+            font-weight: 600;
+        }
+
+        .booking-nights {
+            opacity: 0.8;
+        }
+
+        /* List View */
+        .list-section {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            display: none;
+        }
+
+        .list-section.active {
+            display: block;
+        }
+
+        .calendar-section.active {
+            display: block;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .list-header h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .booking-table th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .booking-table td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: middle;
+        }
+
+        .booking-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .guest-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .guest-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .guest-name {
+            font-weight: 600;
+        }
+
+        .guest-email {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-checked-in {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .platform-airbnb {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .platform-booking {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .platform-direct {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .amount {
+            font-weight: 600;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 6px;
+            color: #6b7280;
+        }
+
+        .action-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background: #f9fafb;
+            border-radius: 0 0 12px 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .legend-dot.airbnb { background: #ef4444; }
+        .legend-dot.booking { background: #2563eb; }
+        .legend-dot.direct { background: #10b981; }
+        .legend-dot.blocked { background: #6b7280; }
+
+        /* Quick Actions Panel */
+        .quick-actions {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .quick-action-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+        }
+
+        .quick-action-btn.primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .quick-action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .calendar-grid {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+            }
+
+            .calendar-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .legend {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* User Menu & Dropdown */
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="bookings.html" class="nav-link active">Calendar</a>
+            <a href="landlords.html" class="nav-link">Landlords</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="openMobileNav()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                🔔
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span class="logo">PROPERTYFLOW</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-links admin-only">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="landlords.html">Landlords</a>
+            <a href="bookings.html" class="active">Calendar</a>
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+        </div>
+        <div class="mobile-nav-links landlord-only">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="bookings.html" class="active">Calendar</a>
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+            <a href="settings.html">Settings</a>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="container" id="main-content" role="main">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1>Bookings</h1>
+                <p>Manage reservations across all your properties</p>
+            </div>
+            <div class="header-actions">
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="showView('calendar')">Calendar</button>
+                    <button class="view-btn" onclick="showView('list')">List</button>
+                </div>
+                <button class="btn btn-secondary">Export</button>
+                <button class="btn btn-primary">+ Add Booking</button>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value">23</div>
+                <div class="stat-label">Active Bookings</div>
+                <div class="stat-trend up">+5 from last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Check-ins Today</div>
+                <div class="stat-trend">3 pending confirmation</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">92%</div>
+                <div class="stat-label">Occupancy Rate</div>
+                <div class="stat-trend up">+12% vs last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">£18,450</div>
+                <div class="stat-label">Revenue This Month</div>
+                <div class="stat-trend up">+8% vs last month</div>
+            </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div class="calendar-section active" id="calendarView">
+            <div class="calendar-header">
+                <div class="calendar-nav">
+                    <button class="nav-btn">←</button>
+                    <h2>December 2024</h2>
+                    <button class="nav-btn">→</button>
+                    <button class="btn btn-secondary" style="margin-left: 1rem;">Today</button>
+                </div>
+                <div class="calendar-filters">
+                    <select class="filter-select">
+                        <option>All Properties</option>
+                        <option>10 Leith Walk</option>
+                        <option>25 George Street</option>
+                        <option>42 Royal Mile</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>All Platforms</option>
+                        <option>Airbnb</option>
+                        <option>Booking.com</option>
+                        <option>Direct</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="calendar-grid">
+                <!-- Header Row -->
+                <div class="calendar-row">
+                    <div class="calendar-cell calendar-header-cell">Property</div>
+                    <div class="calendar-cell calendar-header-cell">Mon 23</div>
+                    <div class="calendar-cell calendar-header-cell">Tue 24</div>
+                    <div class="calendar-cell calendar-header-cell">Wed 25</div>
+                    <div class="calendar-cell calendar-header-cell">Thu 26</div>
+                    <div class="calendar-cell calendar-header-cell">Fri 27</div>
+                    <div class="calendar-cell calendar-header-cell">Sat 28</div>
+                    <div class="calendar-cell calendar-header-cell">Sun 29</div>
+                </div>
+
+                <!-- Property 1 -->
+                <div class="calendar-row">
+                    <div class="calendar-cell property-cell">
+                        <div class="property-name">10 Leith Walk</div>
+                        <div class="property-type">3 bed apartment</div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Sarah M.</div>
+                            <div class="booking-nights">← 2 nights</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Sarah M.</div>
+                            <div class="booking-nights">checkout</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell"></div>
+                    <div class="calendar-cell">
+                        <div class="booking-block booking-com">
+                            <div class="booking-guest">James T.</div>
+                            <div class="booking-nights">4 nights →</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block booking-com">
+                            <div class="booking-guest">James T.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block booking-com">
+                            <div class="booking-guest">James T.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block booking-com">
+                            <div class="booking-guest">James T.</div>
+                            <div class="booking-nights">checkout</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="calendar-row">
+                    <div class="calendar-cell property-cell">
+                        <div class="property-name">25 George Street</div>
+                        <div class="property-type">2 bed flat</div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                            <div class="booking-nights">7 nights →</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block direct">
+                            <div class="booking-guest">Emma W.</div>
+                            <div class="booking-nights">checkout</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="calendar-row">
+                    <div class="calendar-cell property-cell">
+                        <div class="property-name">42 Royal Mile</div>
+                        <div class="property-type">Studio</div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block blocked">
+                            <div class="booking-guest">Blocked</div>
+                            <div class="booking-nights">Maintenance</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block blocked">
+                            <div class="booking-guest">Blocked</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell"></div>
+                    <div class="calendar-cell"></div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Mike R.</div>
+                            <div class="booking-nights">3 nights →</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Mike R.</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Mike R.</div>
+                            <div class="booking-nights">checkout</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 4 -->
+                <div class="calendar-row">
+                    <div class="calendar-cell property-cell">
+                        <div class="property-name">15 Queen Street</div>
+                        <div class="property-type">4 bed house</div>
+                    </div>
+                    <div class="calendar-cell"></div>
+                    <div class="calendar-cell"></div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Holiday</div>
+                            <div class="booking-nights">5 nights →</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Holiday</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Holiday</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Holiday</div>
+                        </div>
+                    </div>
+                    <div class="calendar-cell">
+                        <div class="booking-block airbnb">
+                            <div class="booking-guest">Holiday</div>
+                            <div class="booking-nights">checkout</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-dot airbnb"></div>
+                    <span>Airbnb</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot booking"></div>
+                    <span>Booking.com</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot direct"></div>
+                    <span>Direct Booking</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot blocked"></div>
+                    <span>Blocked</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- List View -->
+        <div class="list-section" id="listView">
+            <div class="list-header">
+                <h2>Upcoming Bookings</h2>
+                <select class="filter-select">
+                    <option>All Bookings</option>
+                    <option>Pending</option>
+                    <option>Confirmed</option>
+                    <option>Checked In</option>
+                </select>
+            </div>
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>Guest</th>
+                        <th>Property</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Platform</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="guest-info">
+                                <div class="guest-avatar">SM</div>
+                                <div>
+                                    <div class="guest-name">Sarah Mitchell</div>
+                                    <div class="guest-email">sarah.m@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>10 Leith Walk</td>
+                        <td>Dec 23, 2024</td>
+                        <td>Dec 25, 2024</td>
+                        <td><span class="platform-badge platform-airbnb">Airbnb</span></td>
+                        <td><span class="amount">£320</span></td>
+                        <td><span class="badge badge-checked-in">Checked In</span></td>
+                        <td><button class="action-btn">...</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="guest-info">
+                                <div class="guest-avatar">JT</div>
+                                <div>
+                                    <div class="guest-name">James Thompson</div>
+                                    <div class="guest-email">james.t@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>10 Leith Walk</td>
+                        <td>Dec 26, 2024</td>
+                        <td>Dec 30, 2024</td>
+                        <td><span class="platform-badge platform-booking">Booking.com</span></td>
+                        <td><span class="amount">£680</span></td>
+                        <td><span class="badge badge-confirmed">Confirmed</span></td>
+                        <td><button class="action-btn">...</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="guest-info">
+                                <div class="guest-avatar">EW</div>
+                                <div>
+                                    <div class="guest-name">Emma Wilson</div>
+                                    <div class="guest-email">emma.w@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>25 George Street</td>
+                        <td>Dec 23, 2024</td>
+                        <td>Dec 30, 2024</td>
+                        <td><span class="platform-badge platform-direct">Direct</span></td>
+                        <td><span class="amount">£1,120</span></td>
+                        <td><span class="badge badge-checked-in">Checked In</span></td>
+                        <td><button class="action-btn">...</button></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="guest-info">
+                                <div class="guest-avatar">MR</div>
+                                <div>
+                                    <div class="guest-name">Mike Roberts</div>
+                                    <div class="guest-email">mike.r@email.com</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>42 Royal Mile</td>
+                        <td>Dec 27, 2024</td>
+                        <td>Dec 30, 2024</td>
+                        <td><span class="platform-badge platform-airbnb">Airbnb</span></td>
+                        <td><span class="amount">£450</span></td>
+                        <td><span class="badge badge-pending">Pending</span></td>
+                        <td><button class="action-btn">...</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <button class="quick-action-btn primary" title="Add Booking">+</button>
+    </div>
+
+    <script>
+        // Auto-detect admin mode from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true';
+        document.body.setAttribute('data-role', isAdmin ? 'admin' : 'landlord');
+
+        function showView(view) {
+            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (view === 'calendar') {
+                document.getElementById('calendarView').style.display = 'block';
+                document.getElementById('listView').style.display = 'none';
+            } else {
+                document.getElementById('calendarView').style.display = 'none';
+                document.getElementById('listView').style.display = 'block';
+            }
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const overlay = document.querySelector('.mobile-nav-overlay');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+
+            overlay.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+        }
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

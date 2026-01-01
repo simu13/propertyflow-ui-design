@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Property - PropertyFlow Technologies Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.75rem;
+        }
+
+        .breadcrumb a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            color: #2563eb;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 700;
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .step.active .step-number {
+            background: #2563eb;
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: #059669;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .step.active .step-label {
+            color: #111827;
+            font-weight: 600;
+        }
+
+        .step-connector {
+            width: 40px;
+            height: 2px;
+            background: #e5e7eb;
+        }
+
+        .step-connector.completed {
+            background: #059669;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: #eff6ff;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.125rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .form-grid.three-col {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .field.full-width {
+            grid-column: span 2;
+        }
+
+        .field.span-3 {
+            grid-column: span 3;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        label .required {
+            color: #dc2626;
+        }
+
+        .input {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input::placeholder {
+            color: #9ca3af;
+        }
+
+        textarea.input {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        select.input {
+            cursor: pointer;
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Radio Cards */
+        .radio-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .radio-card {
+            position: relative;
+            padding: 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-card:hover {
+            border-color: #d1d5db;
+            background: #f9fafb;
+        }
+
+        .radio-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .radio-card input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .radio-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .radio-card-icon {
+            font-size: 1.5rem;
+        }
+
+        .radio-card-title {
+            font-weight: 700;
+        }
+
+        .radio-card-description {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .radio-indicator {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .radio-card.selected .radio-indicator {
+            border-color: #2563eb;
+            background: #2563eb;
+        }
+
+        .radio-card.selected .radio-indicator::after {
+            content: '✓';
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Conditional Fields */
+        .conditional-field {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+            display: none;
+        }
+
+        .conditional-field.show {
+            display: block;
+        }
+
+        /* Platform Links */
+        .platform-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .platform-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+        }
+
+        .platform-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .platform-logo.airbnb { background: #ff5a5f; }
+        .platform-logo.booking { background: #003580; }
+        .platform-logo.vrbo { background: #3662a8; }
+
+        .platform-info {
+            flex: 1;
+        }
+
+        .platform-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .platform-status {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .platform-input {
+            flex: 2;
+        }
+
+        /* Document Upload */
+        .document-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .document-item {
+            padding: 1rem;
+            border: 1px dashed #d1d5db;
+            border-radius: 0.75rem;
+            background: #f9fafb;
+        }
+
+        .document-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .document-name {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .document-required {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+
+        .document-optional {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: #e5e7eb;
+            color: #6b7280;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+
+        .document-upload {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .upload-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .upload-status {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .upload-status.uploaded {
+            color: #059669;
+        }
+
+        /* Photo Upload */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .photo-item {
+            aspect-ratio: 4/3;
+            border: 2px dashed #d1d5db;
+            border-radius: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f9fafb;
+        }
+
+        .photo-item:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .photo-item.has-image {
+            border-style: solid;
+            border-color: #e5e7eb;
+            background: #e5e7eb;
+        }
+
+        .photo-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #9ca3af;
+        }
+
+        .photo-text {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-top: 1.5rem;
+        }
+
+        .form-actions-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Landlord Select */
+        .landlord-select {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+        }
+
+        .landlord-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .landlord-info {
+            flex: 1;
+        }
+
+        .landlord-name {
+            font-weight: 600;
+        }
+
+        .landlord-email {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Info Box */
+        .info-box {
+            padding: 1rem;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            color: #1e40af;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .info-box-icon {
+            font-size: 1.125rem;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success { border-left: 4px solid #059669; }
+        .toast.error { border-left: 4px solid #dc2626; }
+        .toast.info { border-left: 4px solid #2563eb; }
+
+        .toast-icon { font-size: 1.25rem; }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; margin-bottom: 0.125rem; }
+        .toast-message { font-size: 0.875rem; color: #6b7280; }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .form-grid,
+            .form-grid.three-col {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full-width,
+            .field.span-3 {
+                grid-column: span 1;
+            }
+
+            .radio-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .document-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .progress-steps {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .step-connector {
+                display: none;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-actions-left,
+            .form-actions-right {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link active">Properties</a>
+            <a href="bookings.html" class="nav-link">Calendar</a>
+            <a href="landlords.html" class="nav-link">Landlords</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                <span>🔔</span>
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a href="properties.html">Properties</a>
+                <span>→</span>
+                <span>Add New Property</span>
+            </div>
+            <h1>Add New Property</h1>
+            <p>Enter the property details to add it to your portfolio</p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <span class="step-label">Property Details</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <span class="step-label">Revenue Model</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <span class="step-label">Documents</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <span class="step-label">Review</span>
+            </div>
+        </div>
+
+        <!-- Section 1: Property Details -->
+        <div class="form-card">
+            <div class="card-header">
+                <div class="card-icon">🏠</div>
+                <div>
+                    <h3 class="card-title">Property Details</h3>
+                    <p class="card-subtitle">Basic information about the property</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="form-grid">
+                    <div class="field full-width">
+                        <label for="address">Property Address <span class="required">*</span></label>
+                        <input type="text" id="address" class="input" placeholder="Start typing address...">
+                        <span class="helper-text">Enter the full address including postcode</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="postcode">Postcode <span class="required">*</span></label>
+                        <input type="text" id="postcode" class="input" placeholder="EH6 5AB">
+                    </div>
+
+                    <div class="field">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" class="input" placeholder="Edinburgh">
+                    </div>
+
+                    <div class="field">
+                        <label for="propertyType">Property Type <span class="required">*</span></label>
+                        <select id="propertyType" class="input">
+                            <option value="">Select type...</option>
+                            <option value="flat">Flat / Apartment</option>
+                            <option value="house">House</option>
+                            <option value="studio">Studio</option>
+                            <option value="townhouse">Townhouse</option>
+                            <option value="bungalow">Bungalow</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="bedrooms">Bedrooms <span class="required">*</span></label>
+                        <select id="bedrooms" class="input">
+                            <option value="">Select...</option>
+                            <option value="0">Studio</option>
+                            <option value="1">1 Bedroom</option>
+                            <option value="2">2 Bedrooms</option>
+                            <option value="3">3 Bedrooms</option>
+                            <option value="4">4 Bedrooms</option>
+                            <option value="5">5+ Bedrooms</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="bathrooms">Bathrooms <span class="required">*</span></label>
+                        <select id="bathrooms" class="input">
+                            <option value="">Select...</option>
+                            <option value="1">1 Bathroom</option>
+                            <option value="2">2 Bathrooms</option>
+                            <option value="3">3 Bathrooms</option>
+                            <option value="4">4+ Bathrooms</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="maxGuests">Max Guests</label>
+                        <select id="maxGuests" class="input">
+                            <option value="">Select...</option>
+                            <option value="2">2 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="6">6 Guests</option>
+                            <option value="8">8 Guests</option>
+                            <option value="10">10+ Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="description">Property Description</label>
+                        <textarea id="description" class="input" placeholder="Brief description of the property..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Landlord Assignment -->
+        <div class="form-card">
+            <div class="card-header">
+                <div class="card-icon">👤</div>
+                <div>
+                    <h3 class="card-title">Landlord Assignment</h3>
+                    <p class="card-subtitle">Assign this property to a landlord</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="field" style="margin-bottom: 1rem;">
+                    <label for="landlordSelect">Select Landlord <span class="required">*</span></label>
+                    <select id="landlordSelect" class="input">
+                        <option value="">Select a landlord...</option>
+                        <option value="js">John Smith (john.smith@email.com)</option>
+                        <option value="sw">Sarah Wilson (sarah.wilson@email.com)</option>
+                        <option value="db">David Brown (david.brown@email.com)</option>
+                        <option value="et">Emma Thompson (emma.t@email.com)</option>
+                        <option value="new">+ Add New Landlord</option>
+                    </select>
+                </div>
+
+                <div class="landlord-select" id="selectedLandlord" style="display: none;">
+                    <div class="landlord-avatar">JS</div>
+                    <div class="landlord-info">
+                        <div class="landlord-name">John Smith</div>
+                        <div class="landlord-email">john.smith@email.com • 4 properties</div>
+                    </div>
+                    <button class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Change</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Revenue Model -->
+        <div class="form-card">
+            <div class="card-header">
+                <div class="card-icon">💰</div>
+                <div>
+                    <h3 class="card-title">Revenue Model</h3>
+                    <p class="card-subtitle">Choose how revenue will be managed for this property</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="radio-cards">
+                    <label class="radio-card selected" id="commissionCard">
+                        <input type="radio" name="revenueModel" value="commission" checked>
+                        <div class="radio-indicator"></div>
+                        <div class="radio-card-header">
+                            <span class="radio-card-icon">📊</span>
+                            <span class="radio-card-title">Commission (20%)</span>
+                        </div>
+                        <p class="radio-card-description">We take 20% commission on bookings. Landlord receives 80% of revenue minus expenses.</p>
+                    </label>
+
+                    <label class="radio-card" id="fixedRentCard">
+                        <input type="radio" name="revenueModel" value="fixed">
+                        <div class="radio-indicator"></div>
+                        <div class="radio-card-header">
+                            <span class="radio-card-icon">🏦</span>
+                            <span class="radio-card-title">Fixed Rent</span>
+                        </div>
+                        <p class="radio-card-description">Landlord receives guaranteed fixed rent regardless of bookings. We manage everything.</p>
+                    </label>
+                </div>
+
+                <div class="conditional-field" id="fixedRentFields">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="fixedAmount">Monthly Fixed Rent Amount <span class="required">*</span></label>
+                            <input type="text" id="fixedAmount" class="input" placeholder="£2,400">
+                        </div>
+                        <div class="field">
+                            <label for="contractLength">Contract Length</label>
+                            <select id="contractLength" class="input">
+                                <option value="12">12 Months</option>
+                                <option value="24">24 Months</option>
+                                <option value="36">36 Months</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Listing Type -->
+        <div class="form-card">
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <div>
+                    <h3 class="card-title">Listing Type</h3>
+                    <p class="card-subtitle">How will this property be rented?</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="radio-cards">
+                    <label class="radio-card selected" id="stlCard">
+                        <input type="radio" name="listingType" value="stl" checked>
+                        <div class="radio-indicator"></div>
+                        <div class="radio-card-header">
+                            <span class="radio-card-icon">🏖️</span>
+                            <span class="radio-card-title">Short-Term Let (STL)</span>
+                        </div>
+                        <p class="radio-card-description">Holiday rentals via Airbnb, Booking.com, etc. Requires STL license in Scotland.</p>
+                    </label>
+
+                    <label class="radio-card" id="ltlCard">
+                        <input type="radio" name="listingType" value="ltl">
+                        <div class="radio-indicator"></div>
+                        <div class="radio-card-header">
+                            <span class="radio-card-icon">🏡</span>
+                            <span class="radio-card-title">Long-Term Let (LTL)</span>
+                        </div>
+                        <p class="radio-card-description">Traditional 6-12 month tenancy agreements with assured shorthold tenancy.</p>
+                    </label>
+                </div>
+
+                <!-- Platform Links (STL only) -->
+                <div class="conditional-field show" id="platformFields">
+                    <h4 style="font-weight: 600; margin-bottom: 1rem;">Platform Connections</h4>
+                    <div class="platform-list">
+                        <div class="platform-item">
+                            <div class="platform-logo airbnb">A</div>
+                            <div class="platform-info">
+                                <div class="platform-name">Airbnb</div>
+                                <div class="platform-status">Paste listing URL to sync</div>
+                            </div>
+                            <div class="platform-input">
+                                <input type="text" class="input" placeholder="https://airbnb.com/rooms/...">
+                            </div>
+                        </div>
+
+                        <div class="platform-item">
+                            <div class="platform-logo booking">B</div>
+                            <div class="platform-info">
+                                <div class="platform-name">Booking.com</div>
+                                <div class="platform-status">Optional</div>
+                            </div>
+                            <div class="platform-input">
+                                <input type="text" class="input" placeholder="https://booking.com/hotel/...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 1rem;">
+                        <span class="info-box-icon">ℹ️</span>
+                        <div>
+                            <strong>For Commission model:</strong> Connect your Airbnb/Booking.com accounts to auto-sync bookings and revenue.
+                            <br><strong>For Fixed Rent model:</strong> We'll create and manage listings on your behalf.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Documents -->
+        <div class="form-card">
+            <div class="card-header">
+                <div class="card-icon">📄</div>
+                <div>
+                    <h3 class="card-title">Compliance Documents</h3>
+                    <p class="card-subtitle">Upload required certificates (can be added later)</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="document-grid">
+                    <div class="document-item">
+                        <div class="document-header">
+                            <span class="document-name">EPC Certificate</span>
+                            <span class="document-required">Required</span>
+                        </div>
+                        <div class="document-upload">
+                            <button class="upload-btn">Choose File</button>
+                            <span class="upload-status">No file selected</span>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-header">
+                            <span class="document-name">Gas Safety Certificate</span>
+                            <span class="document-required">Required</span>
+                        </div>
+                        <div class="document-upload">
+                            <button class="upload-btn">Choose File</button>
+                            <span class="upload-status">No file selected</span>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-header">
+                            <span class="document-name">EICR (Electrical Safety)</span>
+                            <span class="document-required">Required</span>
+                        </div>
+                        <div class="document-upload">
+                            <button class="upload-btn">Choose File</button>
+                            <span class="upload-status">No file selected</span>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-header">
+                            <span class="document-name">Buildings Insurance</span>
+                            <span class="document-required">Required</span>
+                        </div>
+                        <div class="document-upload">
+                            <button class="upload-btn">Choose File</button>
+                            <span class="upload-status">No file selected</span>
+                        </div>
+                    </div>
+
+                    <div class="document-item" id="stlLicenseDoc">
+                        <div class="document-header">
+                            <span class="document-name">STL License</span>
+                            <span class="document-required">Required for STL</span>
+                        </div>
+                        <div class="document-upload">
+                            <button class="upload-btn">Choose File</button>
+                            <span class="upload-status">No file selected</span>
+                        </div>
+                    </div>
+
+                    <div class="document-item">
+                        <div class="document-header">
+                            <span class="document-name">Other Documents</span>
+                            <span class="document-optional">Optional</span>
+                        </div>
+                        <div class="document-upload">
+                            <button class="upload-btn">Choose File</button>
+                            <span class="upload-status">No file selected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box" style="margin-top: 1rem;">
+                    <span class="info-box-icon">💡</span>
+                    <span>You can skip document upload for now and add them later from the Documents page. Property will show as non-compliant until required documents are uploaded.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Photos -->
+        <div class="form-card">
+            <div class="card-header">
+                <div class="card-icon">📷</div>
+                <div>
+                    <h3 class="card-title">Property Photos</h3>
+                    <p class="card-subtitle">Add photos for reference (optional)</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="photo-grid">
+                    <div class="photo-item">
+                        <span class="photo-icon">📷</span>
+                        <span class="photo-text">Add photo</span>
+                    </div>
+                    <div class="photo-item">
+                        <span class="photo-icon">+</span>
+                        <span class="photo-text">Add photo</span>
+                    </div>
+                    <div class="photo-item">
+                        <span class="photo-icon">+</span>
+                        <span class="photo-text">Add photo</span>
+                    </div>
+                    <div class="photo-item">
+                        <span class="photo-icon">+</span>
+                        <span class="photo-text">Add photo</span>
+                    </div>
+                </div>
+                <span class="helper-text" style="display: block; margin-top: 0.75rem;">Upload up to 10 photos. Recommended: exterior, living room, bedrooms, kitchen, bathroom.</span>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <div class="form-actions-left">
+                <a href="properties.html" class="btn btn-secondary">Cancel</a>
+                <button class="btn btn-secondary">Save as Draft</button>
+            </div>
+            <div class="form-actions-right">
+                <button class="btn btn-primary btn-lg" onclick="showToast('Property Added', 'Property has been successfully added to your portfolio', 'success')">
+                    Add Property
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✓', error: '✕', info: 'ℹ' };
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type] || icons.info}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        // Revenue Model Toggle
+        const commissionCard = document.getElementById('commissionCard');
+        const fixedRentCard = document.getElementById('fixedRentCard');
+        const fixedRentFields = document.getElementById('fixedRentFields');
+
+        document.querySelectorAll('input[name="revenueModel"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                commissionCard.classList.toggle('selected', e.target.value === 'commission');
+                fixedRentCard.classList.toggle('selected', e.target.value === 'fixed');
+                fixedRentFields.classList.toggle('show', e.target.value === 'fixed');
+            });
+        });
+
+        // Listing Type Toggle
+        const stlCard = document.getElementById('stlCard');
+        const ltlCard = document.getElementById('ltlCard');
+        const platformFields = document.getElementById('platformFields');
+        const stlLicenseDoc = document.getElementById('stlLicenseDoc');
+
+        document.querySelectorAll('input[name="listingType"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                stlCard.classList.toggle('selected', e.target.value === 'stl');
+                ltlCard.classList.toggle('selected', e.target.value === 'ltl');
+                platformFields.classList.toggle('show', e.target.value === 'stl');
+                stlLicenseDoc.style.display = e.target.value === 'stl' ? 'block' : 'none';
+            });
+        });
+
+        // Landlord Select
+        const landlordSelect = document.getElementById('landlordSelect');
+        const selectedLandlord = document.getElementById('selectedLandlord');
+
+        landlordSelect.addEventListener('change', (e) => {
+            if (e.target.value && e.target.value !== 'new') {
+                selectedLandlord.style.display = 'flex';
+            } else {
+                selectedLandlord.style.display = 'none';
+            }
+        });
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

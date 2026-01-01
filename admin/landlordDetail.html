@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Smith - Landlord Details - PropertyFlow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .breadcrumbs a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs-separator {
+            color: #9ca3af;
+        }
+
+        .breadcrumbs-current {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 201;
+            transition: right 0.3s ease;
+            padding: 1rem;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links a {
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .btn-danger {
+            background: white;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fef2f2;
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Landlord Header Card */
+        .landlord-header {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .landlord-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .landlord-info {
+            flex: 1;
+        }
+
+        .landlord-name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .landlord-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-commission {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-subscription {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .landlord-contact {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        .contact-item a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .landlord-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.8rem;
+            color: #9ca3af;
+        }
+
+        .landlord-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-icon.blue { background: #dbeafe; }
+        .stat-icon.green { background: #dcfce7; }
+        .stat-icon.purple { background: #f3e8ff; }
+        .stat-icon.orange { background: #ffedd5; }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .stat-change {
+            font-size: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-change.positive { color: #059669; }
+        .stat-change.negative { color: #dc2626; }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Section Card */
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Properties List */
+        .property-list {
+            padding: 0;
+        }
+
+        .property-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .property-item:hover {
+            background: #f9fafb;
+        }
+
+        .property-item:last-child {
+            border-bottom: none;
+        }
+
+        .property-image {
+            width: 64px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .property-info {
+            flex: 1;
+        }
+
+        .property-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-meta {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .property-stats {
+            text-align: right;
+            margin-right: 1rem;
+        }
+
+        .property-revenue {
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-revenue-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .property-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-vacant {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .property-arrow {
+            color: #9ca3af;
+            font-size: 1.25rem;
+        }
+
+        /* Bank Details */
+        .bank-card {
+            padding: 1.5rem;
+        }
+
+        .bank-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .bank-row:last-child {
+            border-bottom: none;
+        }
+
+        .bank-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .bank-value {
+            font-size: 0.875rem;
+            font-weight: 600;
+            font-family: 'Monaco', 'Consolas', monospace;
+        }
+
+        /* Payout History */
+        .payout-list {
+            padding: 0;
+        }
+
+        .payout-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .payout-item:last-child {
+            border-bottom: none;
+        }
+
+        .payout-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .payout-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+        }
+
+        .payout-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payout-date {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .payout-period {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .payout-amount {
+            font-weight: 700;
+            color: #059669;
+        }
+
+        .payout-status {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .payout-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Compliance Summary */
+        .compliance-list {
+            padding: 1rem 1.5rem;
+        }
+
+        .compliance-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .compliance-item:last-child {
+            border-bottom: none;
+        }
+
+        .compliance-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .compliance-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .compliance-dot.green { background: #059669; }
+        .compliance-dot.yellow { background: #f59e0b; }
+        .compliance-dot.red { background: #dc2626; }
+
+        .compliance-name {
+            font-size: 0.9rem;
+        }
+
+        .compliance-expiry {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .compliance-expiry.warning {
+            color: #f59e0b;
+        }
+
+        .compliance-expiry.danger {
+            color: #dc2626;
+        }
+
+        /* Activity Log */
+        .activity-list {
+            padding: 0;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.login { background: #dbeafe; }
+        .activity-icon.payout { background: #dcfce7; }
+        .activity-icon.document { background: #f3e8ff; }
+        .activity-icon.property { background: #ffedd5; }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 0.875rem;
+            margin-bottom: 0.125rem;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        /* Notes Section */
+        .notes-content {
+            padding: 1.5rem;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: vertical;
+        }
+
+        .notes-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .notes-footer {
+            margin-top: 0.75rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 1.5rem;
+            background: #f9fafb;
+        }
+
+        .tab {
+            padding: 1rem 1.25rem;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: #111827;
+        }
+
+        .tab.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+            background: white;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            padding: 1rem 1.5rem;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .landlord-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .landlord-contact {
+                justify-content: center;
+            }
+
+            .landlord-meta {
+                justify-content: center;
+            }
+
+            .landlord-actions {
+                width: 100%;
+                flex-direction: row;
+            }
+
+            .landlord-actions .btn {
+                flex: 1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-left">
+            <div class="logo">PROPERTYFLOW</div>
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link">Properties</a>
+                <a href="bookings.html" class="nav-link">Calendar</a>
+                <a href="landlords.html" class="nav-link active">Landlords</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+        <div class="header-actions">
+            <button class="btn btn-secondary">Send Email</button>
+            <a href="addLandlord.html" class="btn btn-primary">Edit Landlord</a>
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                <span>🔔</span>
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span style="font-weight: 700; color: #2563eb;">PROPERTYFLOW</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="landlords.html" class="active">Landlords</a>
+            <a href="bookings.html">Calendar</a>
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" id="main-content" role="main">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="breadcrumbs-separator">/</span>
+            <a href="landlords.html">Landlords</a>
+            <span class="breadcrumbs-separator">/</span>
+            <span class="breadcrumbs-current">John Smith</span>
+        </nav>
+
+        <!-- Landlord Header -->
+        <div class="landlord-header">
+            <div class="landlord-avatar">JS</div>
+            <div class="landlord-info">
+                <div class="landlord-name-row">
+                    <h1 class="landlord-name">John Smith</h1>
+                    <span class="badge badge-commission">Commission 20%</span>
+                    <span class="badge badge-active">Active</span>
+                </div>
+                <div class="landlord-contact">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <a href="mailto:john.smith@example.com">john.smith@example.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <a href="tel:+447700900123">+44 7700 900123</a>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>Edinburgh, Scotland</span>
+                    </div>
+                </div>
+                <div class="landlord-meta">
+                    <span>Joined: 15 Mar 2024</span>
+                    <span>Last login: 2 hours ago</span>
+                    <span>ID: LL-2024-0042</span>
+                </div>
+            </div>
+            <div class="landlord-actions">
+                <button class="btn btn-secondary btn-sm">🔄 Reset Password</button>
+                <button class="btn btn-danger btn-sm">🚫 Deactivate</button>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">🏠</div>
+                <div class="stat-value">4</div>
+                <div class="stat-label">Properties</div>
+                <div class="stat-change positive">3 Active • 1 Vacant</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">💰</div>
+                <div class="stat-value">£12,450</div>
+                <div class="stat-label">Revenue (This Month)</div>
+                <div class="stat-change positive">↑ 15% vs last month</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">💸</div>
+                <div class="stat-value">£9,960</div>
+                <div class="stat-label">Total Payouts (This Month)</div>
+                <div class="stat-change">After 20% commission</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">📋</div>
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Compliance Score</div>
+                <div class="stat-change positive">All documents valid</div>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Column -->
+            <div>
+                <!-- Properties -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">🏠 Properties (4)</h3>
+                            <p class="section-subtitle">All properties managed for this landlord</p>
+                        </div>
+                        <a href="addProperty.html" class="btn btn-primary btn-sm">+ Add Property</a>
+                    </div>
+                    <div class="property-list">
+                        <a href="propertyDetail.html" class="property-item">
+                            <div class="property-image">🏠</div>
+                            <div class="property-info">
+                                <div class="property-name">10 Leith Walk, EH6 5AB</div>
+                                <div class="property-meta">Short-term Let • 3 Bed • Synced with Airbnb</div>
+                            </div>
+                            <div class="property-stats">
+                                <div class="property-revenue">£4,250</div>
+                                <div class="property-revenue-label">This month</div>
+                            </div>
+                            <span class="property-status status-active">Active</span>
+                            <span class="property-arrow">→</span>
+                        </a>
+
+                        <a href="propertyDetail.html" class="property-item">
+                            <div class="property-image">🏠</div>
+                            <div class="property-info">
+                                <div class="property-name">5 Easter Road, EH7 5QA</div>
+                                <div class="property-meta">Short-term Let • 2 Bed • Synced with Airbnb</div>
+                            </div>
+                            <div class="property-stats">
+                                <div class="property-revenue">£3,480</div>
+                                <div class="property-revenue-label">This month</div>
+                            </div>
+                            <span class="property-status status-active">Active</span>
+                            <span class="property-arrow">→</span>
+                        </a>
+
+                        <a href="propertyDetail.html" class="property-item">
+                            <div class="property-image">🏠</div>
+                            <div class="property-info">
+                                <div class="property-name">22 Ocean Drive, EH6 6JL</div>
+                                <div class="property-meta">Short-term Let • 2 Bed</div>
+                            </div>
+                            <div class="property-stats">
+                                <div class="property-revenue" style="color: #6b7280;">—</div>
+                                <div class="property-revenue-label">No bookings</div>
+                            </div>
+                            <span class="property-status status-vacant">Vacant</span>
+                            <span class="property-arrow">→</span>
+                        </a>
+
+                        <a href="propertyDetail.html" class="property-item">
+                            <div class="property-image">🏠</div>
+                            <div class="property-info">
+                                <div class="property-name">8 Dalry Road, EH11 2AX</div>
+                                <div class="property-meta">Long-term Let • 1 Bed • Tenant: Sarah M.</div>
+                            </div>
+                            <div class="property-stats">
+                                <div class="property-revenue">£4,720</div>
+                                <div class="property-revenue-label">This month</div>
+                            </div>
+                            <span class="property-status status-active">Active</span>
+                            <span class="property-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Payout History -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <div>
+                            <h3 class="section-title">💸 Payout History</h3>
+                            <p class="section-subtitle">Weekly payouts to landlord's bank account</p>
+                        </div>
+                        <button class="btn btn-secondary btn-sm">Export All</button>
+                    </div>
+                    <div class="payout-list">
+                        <div class="payout-item">
+                            <div class="payout-info">
+                                <div class="payout-icon">💸</div>
+                                <div class="payout-details">
+                                    <span class="payout-date">Monday, 23 Dec 2024</span>
+                                    <span class="payout-period">Week of 16-22 Dec</span>
+                                </div>
+                            </div>
+                            <span class="payout-status pending">Scheduled</span>
+                            <span class="payout-amount">£2,720</span>
+                        </div>
+                        <div class="payout-item">
+                            <div class="payout-info">
+                                <div class="payout-icon">✅</div>
+                                <div class="payout-details">
+                                    <span class="payout-date">Monday, 16 Dec 2024</span>
+                                    <span class="payout-period">Week of 9-15 Dec</span>
+                                </div>
+                            </div>
+                            <span class="payout-status">Completed</span>
+                            <span class="payout-amount">£2,890</span>
+                        </div>
+                        <div class="payout-item">
+                            <div class="payout-info">
+                                <div class="payout-icon">✅</div>
+                                <div class="payout-details">
+                                    <span class="payout-date">Monday, 9 Dec 2024</span>
+                                    <span class="payout-period">Week of 2-8 Dec</span>
+                                </div>
+                            </div>
+                            <span class="payout-status">Completed</span>
+                            <span class="payout-amount">£3,120</span>
+                        </div>
+                        <div class="payout-item">
+                            <div class="payout-info">
+                                <div class="payout-icon">✅</div>
+                                <div class="payout-details">
+                                    <span class="payout-date">Monday, 2 Dec 2024</span>
+                                    <span class="payout-period">Week of 25 Nov - 1 Dec</span>
+                                </div>
+                            </div>
+                            <span class="payout-status">Completed</span>
+                            <span class="payout-amount">£2,450</span>
+                        </div>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn btn-secondary btn-sm">View All Payouts</button>
+                        <button class="btn btn-secondary btn-sm">Download Statements</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div>
+                <!-- Bank Details -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">🏦 Bank Details</h3>
+                        <button class="btn btn-secondary btn-sm">Edit</button>
+                    </div>
+                    <div class="bank-card">
+                        <div class="bank-row">
+                            <span class="bank-label">Account Holder</span>
+                            <span class="bank-value">John Smith</span>
+                        </div>
+                        <div class="bank-row">
+                            <span class="bank-label">Bank</span>
+                            <span class="bank-value">Barclays</span>
+                        </div>
+                        <div class="bank-row">
+                            <span class="bank-label">Sort Code</span>
+                            <span class="bank-value">12-34-56</span>
+                        </div>
+                        <div class="bank-row">
+                            <span class="bank-label">Account Number</span>
+                            <span class="bank-value">****4521</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compliance Summary -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">📋 Compliance</h3>
+                        <a href="documents.html" class="btn btn-secondary btn-sm">View All</a>
+                    </div>
+                    <div class="compliance-list">
+                        <div class="compliance-item">
+                            <div class="compliance-info">
+                                <span class="compliance-dot green"></span>
+                                <span class="compliance-name">Gas Safety (×4)</span>
+                            </div>
+                            <span class="compliance-expiry">All valid</span>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-info">
+                                <span class="compliance-dot green"></span>
+                                <span class="compliance-name">EICR (×4)</span>
+                            </div>
+                            <span class="compliance-expiry">All valid</span>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-info">
+                                <span class="compliance-dot green"></span>
+                                <span class="compliance-name">EPC (×4)</span>
+                            </div>
+                            <span class="compliance-expiry">All valid</span>
+                        </div>
+                        <div class="compliance-item">
+                            <div class="compliance-info">
+                                <span class="compliance-dot green"></span>
+                                <span class="compliance-name">Insurance (×4)</span>
+                            </div>
+                            <span class="compliance-expiry">All valid</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Log -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">📊 Activity</h3>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon login">👤</div>
+                            <div class="activity-content">
+                                <div class="activity-text">Logged into dashboard</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon payout">💸</div>
+                            <div class="activity-content">
+                                <div class="activity-text">Payout of £2,890 completed</div>
+                                <div class="activity-time">16 Dec 2024</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon document">📄</div>
+                            <div class="activity-content">
+                                <div class="activity-text">Gas Safety uploaded for 10 Leith Walk</div>
+                                <div class="activity-time">14 Dec 2024</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon property">🏠</div>
+                            <div class="activity-content">
+                                <div class="activity-text">New booking at 5 Easter Road</div>
+                                <div class="activity-time">12 Dec 2024</div>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon payout">💸</div>
+                            <div class="activity-content">
+                                <div class="activity-text">Payout of £3,120 completed</div>
+                                <div class="activity-time">9 Dec 2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Notes -->
+                <div class="section-card">
+                    <div class="section-header">
+                        <h3 class="section-title">📝 Admin Notes</h3>
+                    </div>
+                    <div class="notes-content">
+                        <textarea class="notes-textarea" placeholder="Add internal notes about this landlord...">VIP landlord - very responsive. Prefers email communication. Interested in adding 2 more properties in Q1 2025.</textarea>
+                        <div class="notes-footer">
+                            <button class="btn btn-primary btn-sm">Save Notes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            const overlay = document.querySelector('.mobile-nav-overlay');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            overlay.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+        }
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

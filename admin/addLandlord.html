@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Landlord - PropertyFlow Technologies Ltd Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 4px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .breadcrumbs a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs-separator {
+            color: #9ca3af;
+        }
+
+        .breadcrumbs-current {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 201;
+            transition: right 0.3s ease;
+            padding: 1rem;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links a {
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            color: #6b7280;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .header-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+            padding-left: 1rem;
+            border-left: 1px solid #e5e7eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .btn-success {
+            background: #059669;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #047857;
+        }
+
+        .btn-outline-primary {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .btn-outline-primary:hover {
+            background: #eff6ff;
+        }
+
+        .btn-lg {
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            gap: 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .step.active .step-number {
+            background: #2563eb;
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background: #059669;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .step.active .step-label {
+            color: #111827;
+        }
+
+        .step.completed .step-label {
+            color: #059669;
+        }
+
+        .step-line {
+            width: 40px;
+            height: 2px;
+            background: #e5e7eb;
+            margin: 0 0.5rem;
+        }
+
+        .step-line.completed {
+            background: #059669;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .form-section {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .section-icon.blue { background: #dbeafe; }
+        .section-icon.green { background: #dcfce7; }
+        .section-icon.purple { background: #f3e8ff; }
+        .section-icon.orange { background: #ffedd5; }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-label .required {
+            color: #dc2626;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            padding: 0.625rem 0.875rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-hint {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        /* Address Finder */
+        .address-finder {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .address-finder .form-input {
+            flex: 1;
+        }
+
+        .address-results {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .address-results.show {
+            display: block;
+        }
+
+        .address-result-item {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .address-result-item:hover {
+            background: #f9fafb;
+        }
+
+        .address-result-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Account Type Selection */
+        .account-type-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .account-type-card {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .account-type-card:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        .account-type-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .account-type-card.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 24px;
+            height: 24px;
+            background: #2563eb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .account-type-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .badge-subscription {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-commission {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .account-type-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .account-type-desc {
+            font-size: 0.8rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        /* Document Upload */
+        .document-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .document-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .document-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .document-icon.uploaded {
+            background: #dcfce7;
+        }
+
+        .document-info {
+            flex: 1;
+        }
+
+        .document-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .document-status {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .document-status.uploaded {
+            color: #059669;
+        }
+
+        .document-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: flex-end;
+        }
+
+        .document-expiry {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .document-expiry label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .document-expiry input {
+            padding: 0.4rem 0.6rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.8rem;
+            width: 130px;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed #d1d5db;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .upload-zone:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        .upload-zone-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .upload-zone-text {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .upload-zone-hint {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .photo-item {
+            aspect-ratio: 4/3;
+            border-radius: 8px;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-item .remove-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            width: 24px;
+            height: 24px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .photo-placeholder {
+            color: #9ca3af;
+            font-size: 1.5rem;
+        }
+
+        .photo-item.add-more {
+            border: 2px dashed #d1d5db;
+            cursor: pointer;
+            background: white;
+        }
+
+        .photo-item.add-more:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        /* Video Upload */
+        .video-upload {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .video-item {
+            flex: 1;
+            aspect-ratio: 16/9;
+            border-radius: 8px;
+            background: #f3f4f6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #d1d5db;
+            cursor: pointer;
+        }
+
+        .video-item:hover {
+            border-color: #2563eb;
+            background: #f8fafc;
+        }
+
+        .video-item.uploaded {
+            border-style: solid;
+            border-color: #059669;
+            background: #dcfce7;
+        }
+
+        .video-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-text {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Confirmation Summary */
+        .summary-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            background: #f9fafb;
+            border-radius: 0.5rem 0.5rem 0 0;
+            border: 1px solid #e5e7eb;
+            border-bottom: none;
+        }
+
+        .summary-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .summary-edit {
+            color: #2563eb;
+            font-size: 0.875rem;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .summary-edit:hover {
+            text-decoration: underline;
+        }
+
+        .summary-content {
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0 0 0.5rem 0.5rem;
+        }
+
+        .summary-row {
+            display: flex;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-label {
+            width: 140px;
+            font-size: 0.875rem;
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        .summary-value {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .summary-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .summary-photos {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .summary-photo {
+            width: 60px;
+            height: 45px;
+            border-radius: 4px;
+            background: #e5e7eb;
+        }
+
+        .summary-docs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .summary-doc {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .summary-doc-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #059669;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        /* Final Actions */
+        .final-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .final-actions-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .final-actions-row .btn {
+            flex: 1;
+        }
+
+        .final-actions-divider {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .final-actions-divider::before,
+        .final-actions-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        /* Step Content */
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .info-box-icon {
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .info-box-content {
+            font-size: 0.875rem;
+            color: #1e40af;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .header-title {
+                display: none;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+
+            .account-type-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-steps {
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-bottom: 0.5rem;
+            }
+
+            .step-label {
+                display: none;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .final-actions-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-left">
+            <div class="logo">PROPERTYFLOW</div>
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link">Properties</a>
+                <a href="bookings.html" class="nav-link">Calendar</a>
+                <a href="landlords.html" class="nav-link active">Landlords</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                <span>🔔</span>
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">AD</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span style="font-weight: 700; color: #2563eb;">PROPERTYFLOW</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            <a href="landlords.html" class="active">Landlords</a>
+            <a href="bookings.html">Calendar</a>
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" id="main-content" role="main">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="breadcrumbs-separator">/</span>
+            <a href="landlords.html">Landlords</a>
+            <span class="breadcrumbs-separator">/</span>
+            <span class="breadcrumbs-current">Add Landlord</span>
+        </nav>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps">
+            <div class="step active" data-step="1">
+                <div class="step-number">1</div>
+                <span class="step-label">Details</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="2">
+                <div class="step-number">2</div>
+                <span class="step-label">Documents</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="3">
+                <div class="step-number">3</div>
+                <span class="step-label">Photos</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" data-step="4">
+                <div class="step-number">4</div>
+                <span class="step-label">Confirm</span>
+            </div>
+        </div>
+
+        <!-- Step 1: Personal Details & Account Type -->
+        <div class="step-content active" id="step-1">
+            <div class="form-card">
+                <!-- Personal Details -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon blue">👤</div>
+                        <div>
+                            <h3 class="section-title">Personal Details</h3>
+                            <p class="section-subtitle">Landlord's contact information</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">First Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="John" value="John">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="Smith" value="Smith">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address <span class="required">*</span></label>
+                            <input type="email" class="form-input" placeholder="john.smith@example.com" value="john.smith@example.com">
+                            <span class="form-hint">Login credentials will be sent to this email</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-input" placeholder="+44 7700 900123" value="+44 7700 900123">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Finder -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon green">📍</div>
+                        <div>
+                            <h3 class="section-title">Address</h3>
+                            <p class="section-subtitle">Enter postcode to find address</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Postcode <span class="required">*</span></label>
+                        <div class="address-finder">
+                            <input type="text" class="form-input" placeholder="EH6 5AB" value="EH6 5AB" id="postcode-input">
+                            <button class="btn btn-primary" onclick="findAddress()">Find Address</button>
+                        </div>
+                        <div class="address-results show" id="address-results">
+                            <div class="address-result-item" onclick="selectAddress(this)">10 Leith Walk, Edinburgh, EH6 5AB</div>
+                            <div class="address-result-item" onclick="selectAddress(this)">12 Leith Walk, Edinburgh, EH6 5AB</div>
+                            <div class="address-result-item" onclick="selectAddress(this)">14 Leith Walk, Edinburgh, EH6 5AB</div>
+                            <div class="address-result-item" onclick="selectAddress(this)">16 Leith Walk, Edinburgh, EH6 5AB</div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid" style="margin-top: 1rem;">
+                        <div class="form-group full-width">
+                            <label class="form-label">Selected Address</label>
+                            <input type="text" class="form-input" id="selected-address" value="10 Leith Walk, Edinburgh, EH6 5AB">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-input" value="Edinburgh">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Property Type</label>
+                            <select class="form-select">
+                                <option>Flat/Apartment</option>
+                                <option selected>House</option>
+                                <option>Studio</option>
+                                <option>Maisonette</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bedrooms</label>
+                            <select class="form-select">
+                                <option>Studio</option>
+                                <option>1 Bedroom</option>
+                                <option>2 Bedrooms</option>
+                                <option selected>3 Bedrooms</option>
+                                <option>4+ Bedrooms</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Listing Type</label>
+                            <select class="form-select">
+                                <option selected>Short-term Let</option>
+                                <option>Long-term Let</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Type -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon purple">💼</div>
+                        <div>
+                            <h3 class="section-title">Account Type</h3>
+                            <p class="section-subtitle">Choose the revenue model</p>
+                        </div>
+                    </div>
+
+                    <div class="account-type-grid">
+                        <div class="account-type-card" onclick="selectAccountType(this, 'subscription')">
+                            <span class="account-type-badge badge-subscription">Subscription</span>
+                            <h4 class="account-type-title">SaaS Platform</h4>
+                            <p class="account-type-desc">Landlord pays monthly fee. They manage listings, we sync data.</p>
+                        </div>
+
+                        <div class="account-type-card selected" onclick="selectAccountType(this, 'commission')">
+                            <span class="account-type-badge badge-commission">Commission 20%</span>
+                            <h4 class="account-type-title">Fully Managed</h4>
+                            <p class="account-type-desc">We manage everything. Landlord receives 80% weekly payouts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Details -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon orange">🏦</div>
+                        <div>
+                            <h3 class="section-title">Bank Details</h3>
+                            <p class="section-subtitle">For weekly payout transfers</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">Account Holder Name <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="John Smith" value="John Smith">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bank Name</label>
+                            <input type="text" class="form-input" placeholder="Barclays" value="Barclays">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Sort Code <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="12-34-56" value="12-34-56">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Account Number <span class="required">*</span></label>
+                            <input type="text" class="form-input" placeholder="12345678" value="****4521">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <a href="landlords.html" class="btn btn-secondary">Cancel</a>
+                    <button class="btn btn-primary" onclick="goToStep(2)">Next: Upload Documents →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Compliance Documents -->
+        <div class="step-content" id="step-2">
+            <div class="form-card">
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon green">📋</div>
+                        <div>
+                            <h3 class="section-title">Compliance Documents</h3>
+                            <p class="section-subtitle">Upload required documents with expiry dates</p>
+                        </div>
+                    </div>
+
+                    <div class="document-list">
+                        <!-- Gas Safety Certificate -->
+                        <div class="document-item">
+                            <div class="document-icon uploaded">🔥</div>
+                            <div class="document-info">
+                                <div class="document-name">Gas Safety Certificate (CP12)</div>
+                                <div class="document-status uploaded">gas_safety_2024.pdf uploaded</div>
+                            </div>
+                            <div class="document-actions">
+                                <div class="document-expiry">
+                                    <label>Expiry:</label>
+                                    <input type="date" value="2025-06-15">
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">Replace</button>
+                            </div>
+                        </div>
+
+                        <!-- EICR -->
+                        <div class="document-item">
+                            <div class="document-icon uploaded">⚡</div>
+                            <div class="document-info">
+                                <div class="document-name">EICR (Electrical Certificate)</div>
+                                <div class="document-status uploaded">eicr_report.pdf uploaded</div>
+                            </div>
+                            <div class="document-actions">
+                                <div class="document-expiry">
+                                    <label>Expiry:</label>
+                                    <input type="date" value="2028-03-20">
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">Replace</button>
+                            </div>
+                        </div>
+
+                        <!-- EPC -->
+                        <div class="document-item">
+                            <div class="document-icon">📊</div>
+                            <div class="document-info">
+                                <div class="document-name">EPC (Energy Performance Certificate)</div>
+                                <div class="document-status">Not uploaded</div>
+                            </div>
+                            <div class="document-actions">
+                                <div class="document-expiry">
+                                    <label>Expiry:</label>
+                                    <input type="date" placeholder="Select date">
+                                </div>
+                                <button class="btn btn-primary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">Upload</button>
+                            </div>
+                        </div>
+
+                        <!-- PAT Testing -->
+                        <div class="document-item">
+                            <div class="document-icon">🔌</div>
+                            <div class="document-info">
+                                <div class="document-name">PAT Testing Certificate</div>
+                                <div class="document-status">Not uploaded (Optional)</div>
+                            </div>
+                            <div class="document-actions">
+                                <div class="document-expiry">
+                                    <label>Expiry:</label>
+                                    <input type="date" placeholder="Select date">
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">Upload</button>
+                            </div>
+                        </div>
+
+                        <!-- Landlord Insurance -->
+                        <div class="document-item">
+                            <div class="document-icon uploaded">🛡️</div>
+                            <div class="document-info">
+                                <div class="document-name">Landlord Insurance</div>
+                                <div class="document-status uploaded">insurance_policy.pdf uploaded</div>
+                            </div>
+                            <div class="document-actions">
+                                <div class="document-expiry">
+                                    <label>Expiry:</label>
+                                    <input type="date" value="2025-12-01">
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">Replace</button>
+                            </div>
+                        </div>
+
+                        <!-- HMO License -->
+                        <div class="document-item">
+                            <div class="document-icon">🏠</div>
+                            <div class="document-info">
+                                <div class="document-name">HMO License</div>
+                                <div class="document-status">Not applicable / Not uploaded</div>
+                            </div>
+                            <div class="document-actions">
+                                <div class="document-expiry">
+                                    <label>Expiry:</label>
+                                    <input type="date" placeholder="Select date">
+                                </div>
+                                <button class="btn btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.8rem;">Upload</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <span class="info-box-icon">ℹ️</span>
+                        <div class="info-box-content">
+                            You'll receive automatic reminders 30 days before any document expires. Make sure expiry dates are accurate.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="goToStep(1)">← Back</button>
+                    <button class="btn btn-primary" onclick="goToStep(3)">Next: Add Photos →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Photos & Videos -->
+        <div class="step-content" id="step-3">
+            <div class="form-card">
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon purple">📸</div>
+                        <div>
+                            <h3 class="section-title">Property Photos</h3>
+                            <p class="section-subtitle">Add photos of the property (minimum 5 recommended)</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-zone" onclick="document.getElementById('photo-upload').click()">
+                        <div class="upload-zone-icon">📷</div>
+                        <div class="upload-zone-text">Click to upload photos</div>
+                        <div class="upload-zone-hint">or drag and drop • JPG, PNG up to 10MB each</div>
+                        <input type="file" id="photo-upload" multiple accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%23e5e7eb' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='%239ca3af' text-anchor='middle' dy='.3em'%3ELiving Room%3C/text%3E%3C/svg%3E" alt="Living Room">
+                            <button class="remove-btn">×</button>
+                        </div>
+                        <div class="photo-item">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%23dbeafe' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='%232563eb' text-anchor='middle' dy='.3em'%3EBedroom%3C/text%3E%3C/svg%3E" alt="Bedroom">
+                            <button class="remove-btn">×</button>
+                        </div>
+                        <div class="photo-item">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%23dcfce7' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='%23166534' text-anchor='middle' dy='.3em'%3EKitchen%3C/text%3E%3C/svg%3E" alt="Kitchen">
+                            <button class="remove-btn">×</button>
+                        </div>
+                        <div class="photo-item">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='150'%3E%3Crect fill='%23f3e8ff' width='200' height='150'/%3E%3Ctext x='50%25' y='50%25' fill='%239333ea' text-anchor='middle' dy='.3em'%3EBathroom%3C/text%3E%3C/svg%3E" alt="Bathroom">
+                            <button class="remove-btn">×</button>
+                        </div>
+                        <div class="photo-item add-more">
+                            <span class="photo-placeholder">+ Add More</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon orange">🎬</div>
+                        <div>
+                            <h3 class="section-title">Property Video</h3>
+                            <p class="section-subtitle">Optional video walkthrough</p>
+                        </div>
+                    </div>
+
+                    <div class="video-upload">
+                        <div class="video-item uploaded">
+                            <span class="video-icon">✅</span>
+                            <span class="video-text">walkthrough.mp4 uploaded</span>
+                        </div>
+                        <div class="video-item">
+                            <span class="video-icon">📹</span>
+                            <span class="video-text">Add another video</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="goToStep(2)">← Back</button>
+                    <button class="btn btn-primary" onclick="goToStep(4)">Next: Review & Confirm →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Confirmation -->
+        <div class="step-content" id="step-4">
+            <div class="form-card">
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-icon green">✅</div>
+                        <div>
+                            <h3 class="section-title">Review & Confirm</h3>
+                            <p class="section-subtitle">Please review all details before creating the account</p>
+                        </div>
+                    </div>
+
+                    <!-- Personal Details Summary -->
+                    <div class="summary-section">
+                        <div class="summary-header">
+                            <span class="summary-title">👤 Landlord Details</span>
+                            <a href="#" class="summary-edit" onclick="goToStep(1); return false;">Edit</a>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">Name</span>
+                                <span class="summary-value">John Smith</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Email</span>
+                                <span class="summary-value">john.smith@example.com</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Phone</span>
+                                <span class="summary-value">+44 7700 900123</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Account Type</span>
+                                <span class="summary-value">
+                                    <span class="summary-badge badge-commission">Commission (20%)</span>
+                                </span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Bank Account</span>
+                                <span class="summary-value">Barclays ****4521</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Property Summary -->
+                    <div class="summary-section">
+                        <div class="summary-header">
+                            <span class="summary-title">🏠 Property Details</span>
+                            <a href="#" class="summary-edit" onclick="goToStep(1); return false;">Edit</a>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">Address</span>
+                                <span class="summary-value">10 Leith Walk, Edinburgh, EH6 5AB</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Type</span>
+                                <span class="summary-value">House • 3 Bedrooms</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Listing</span>
+                                <span class="summary-value">Short-term Let</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents Summary -->
+                    <div class="summary-section">
+                        <div class="summary-header">
+                            <span class="summary-title">📋 Compliance Documents</span>
+                            <a href="#" class="summary-edit" onclick="goToStep(2); return false;">Edit</a>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-docs">
+                                <div class="summary-doc">
+                                    <span class="summary-doc-status"></span>
+                                    <span>Gas Safety Certificate — Expires: 15 Jun 2025</span>
+                                </div>
+                                <div class="summary-doc">
+                                    <span class="summary-doc-status"></span>
+                                    <span>EICR Certificate — Expires: 20 Mar 2028</span>
+                                </div>
+                                <div class="summary-doc">
+                                    <span class="summary-doc-status" style="background: #fbbf24;"></span>
+                                    <span>EPC — Not uploaded</span>
+                                </div>
+                                <div class="summary-doc">
+                                    <span class="summary-doc-status"></span>
+                                    <span>Landlord Insurance — Expires: 01 Dec 2025</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photos Summary -->
+                    <div class="summary-section">
+                        <div class="summary-header">
+                            <span class="summary-title">📸 Photos & Videos</span>
+                            <a href="#" class="summary-edit" onclick="goToStep(3); return false;">Edit</a>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">Photos</span>
+                                <div class="summary-photos">
+                                    <div class="summary-photo" style="background: #e5e7eb;"></div>
+                                    <div class="summary-photo" style="background: #dbeafe;"></div>
+                                    <div class="summary-photo" style="background: #dcfce7;"></div>
+                                    <div class="summary-photo" style="background: #f3e8ff;"></div>
+                                    <span style="color: #6b7280; font-size: 0.875rem; align-self: center;">4 photos</span>
+                                </div>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Videos</span>
+                                <span class="summary-value">1 video uploaded</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Credentials Preview -->
+                    <div class="summary-section">
+                        <div class="summary-header">
+                            <span class="summary-title">🔐 Login Credentials</span>
+                        </div>
+                        <div class="summary-content">
+                            <div class="summary-row">
+                                <span class="summary-label">Email</span>
+                                <span class="summary-value" style="font-family: monospace;">john.smith@example.com</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Password</span>
+                                <span class="summary-value" style="font-family: monospace;">PFlow@2024#Temp</span>
+                            </div>
+                            <div class="summary-row">
+                                <span class="summary-label">Dashboard</span>
+                                <span class="summary-value" style="font-family: monospace;">app.propertyflow.com</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <span class="info-box-icon">📧</span>
+                        <div class="info-box-content">
+                            An email with login credentials and instructions will be sent to <strong>john.smith@example.com</strong>. The landlord will be required to change their password on first login.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Actions -->
+                <div class="final-actions">
+                    <div class="final-actions-row">
+                        <button class="btn btn-secondary btn-lg" onclick="goToStep(3)">← Back</button>
+                        <button class="btn btn-success btn-lg">✓ Save & Send Credentials</button>
+                    </div>
+                    <div class="final-actions-divider">or</div>
+                    <button class="btn btn-outline-primary btn-lg">+ Add Another Property for This Landlord</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleMobileMenu() {
+            const overlay = document.querySelector('.mobile-nav-overlay');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            overlay.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+        }
+
+        function goToStep(stepNum) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+            // Show selected step
+            document.getElementById('step-' + stepNum).classList.add('active');
+
+            // Update progress indicators
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const num = index + 1;
+                step.classList.remove('active', 'completed');
+                if (num < stepNum) {
+                    step.classList.add('completed');
+                } else if (num === stepNum) {
+                    step.classList.add('active');
+                }
+            });
+
+            // Update step lines
+            document.querySelectorAll('.step-line').forEach((line, index) => {
+                if (index < stepNum - 1) {
+                    line.classList.add('completed');
+                } else {
+                    line.classList.remove('completed');
+                }
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function selectAccountType(card, type) {
+            document.querySelectorAll('.account-type-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        function findAddress() {
+            document.getElementById('address-results').classList.add('show');
+        }
+
+        function selectAddress(item) {
+            document.getElementById('selected-address').value = item.textContent;
+            document.getElementById('address-results').classList.remove('show');
+        }
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PropertyFlow Technologies Ltd</title>
+    <style>
+        :root {
+            /* Primary - Blue */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-500: #2563eb;
+            --primary-600: #1d4ed8;
+            --primary-700: #1e40af;
+
+            /* Neutral - Gray */
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Success - Green */
+            --success-50: #dcfce7;
+            --success-500: #059669;
+            --success-600: #047857;
+            --success-700: #166534;
+
+            /* Error - Red */
+            --error-50: #fef2f2;
+            --error-100: #fee2e2;
+            --error-500: #ef4444;
+            --error-600: #dc2626;
+            --error-700: #991b1b;
+
+            /* Warning - Amber */
+            --warning-50: #fef3c7;
+            --warning-500: #f59e0b;
+            --warning-700: #92400e;
+
+            /* Purple */
+            --purple-50: #f3e8ff;
+            --purple-500: #9333ea;
+
+            /* Orange */
+            --orange-50: #ffedd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--neutral-50);
+            color: var(--neutral-900);
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--neutral-200);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-500);
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--neutral-500);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--neutral-100);
+            color: var(--neutral-900);
+        }
+
+        .nav-link.active {
+            background: var(--primary-50);
+            color: var(--primary-500);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--neutral-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-500);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .mobile-menu-btn:hover { background: var(--neutral-100); }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .mobile-nav.open { display: block; }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: white;
+            padding: 1.5rem;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .mobile-nav-close {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: var(--neutral-100);
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links .nav-link {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        /* Focus States for Accessibility */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-500);
+            color: white;
+            padding: 0.75rem 1rem;
+            z-index: 1000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .skip-link:focus { top: 0; }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .welcome {
+            margin-bottom: 2rem;
+        }
+
+        .welcome h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome p {
+            color: var(--neutral-500);
+            font-size: 1rem;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--neutral-200);
+            transition: all 0.2s;
+        }
+
+        .kpi-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .kpi-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .kpi-icon.blue {
+            background: var(--primary-50);
+        }
+
+        .kpi-icon.green {
+            background: #f0fdf4;
+        }
+
+        .kpi-icon.purple {
+            background: #faf5ff;
+        }
+
+        .kpi-icon.orange {
+            background: #fff7ed;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-label {
+            color: var(--neutral-500);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .kpi-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .kpi-change.positive {
+            color: #16a34a;
+        }
+
+        .kpi-change.negative {
+            color: var(--error-600);
+        }
+
+        /* Sync Status Card */
+        .sync-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .sync-card .kpi-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .sync-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Chart Section */
+        .chart-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--neutral-200);
+            margin-bottom: 2rem;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .chart-filters {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--neutral-200);
+            background: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: var(--neutral-100);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-500);
+            color: white;
+            border-color: var(--primary-500);
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(37, 99, 235, 0.05) 0%, transparent 100%);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        /* Revenue Model Badges */
+        .model-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .model-badge.percentage {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .model-badge.fixed {
+            background: var(--warning-50);
+            color: var(--warning-700);
+        }
+
+        /* Properties Grid */
+        .properties-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--neutral-200);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-600);
+        }
+
+        .btn-secondary {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* Property Table */
+        .property-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .property-table th {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--neutral-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .property-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .property-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .property-name {
+            font-weight: 600;
+            color: var(--neutral-900);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-meta {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .sync-badge.airbnb {
+            background: #fef2f2;
+            color: var(--error-700);
+        }
+
+        .sync-badge.manual {
+            background: var(--neutral-100);
+            color: var(--neutral-700);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-badge.valid {
+            background: var(--success-50);
+            color: var(--success-700);
+        }
+
+        .status-badge.expiring {
+            background: var(--warning-50);
+            color: var(--warning-700);
+        }
+
+        .status-badge.expired {
+            background: var(--error-100);
+            color: var(--error-700);
+        }
+
+        .status-badge.active {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-filters {
+                flex-wrap: wrap;
+            }
+
+            .property-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        /* Chart SVG Placeholder */
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .chart-line {
+            stroke: #2563eb;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .chart-dot {
+            fill: #2563eb;
+        }
+
+        .chart-grid {
+            stroke: #e5e7eb;
+            stroke-width: 1;
+        }
+
+        .chart-label {
+            fill: #6b7280;
+            font-size: 12px;
+        }
+
+        /* Clickable Rows */
+        .clickable-row {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .clickable-row:hover {
+            background: var(--primary-50) !important;
+        }
+
+        /* User Dropdown */
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--neutral-200);
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--neutral-700);
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: var(--neutral-100);
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .notification-icon {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="logo">PROPERTYFLOW</div>
+                <button class="mobile-nav-close" aria-label="Close menu" onclick="closeMobileNav()">✕</button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="properties.html" class="nav-link">Properties</a>
+                <a href="bookings.html" class="nav-link">Calendar</a>
+                <a href="landlords.html" class="nav-link">Landlords</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="bookings.html" class="nav-link">Calendar</a>
+            <a href="landlords.html" class="nav-link">Landlords</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="openMobileNav()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                🔔
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <!-- Welcome Section -->
+        <div class="welcome">
+            <h1>Admin Dashboard</h1>
+            <p>Overview of all managed properties and landlords</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <!-- Properties Card -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">12</div>
+                        <div class="kpi-label">Total Properties</div>
+                    </div>
+                    <div class="kpi-icon blue">🏠</div>
+                </div>
+                <div class="kpi-change positive">
+                    ↗ +2 this month
+                </div>
+            </div>
+
+            <!-- Revenue Card -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">£18,450</div>
+                        <div class="kpi-label">Monthly Revenue</div>
+                    </div>
+                    <div class="kpi-icon green">💵</div>
+                </div>
+                <div class="kpi-change positive">
+                    ↗ +12% from last month
+                </div>
+            </div>
+
+            <!-- Revenue Models Card -->
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">8 / 4</div>
+                        <div class="kpi-label">Revenue Models</div>
+                    </div>
+                    <div class="kpi-icon purple">📊</div>
+                </div>
+                <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                    <span class="model-badge percentage">8 × 20% Comm</span>
+                    <span class="model-badge fixed">4 × Fixed Rent</span>
+                </div>
+            </div>
+
+            <!-- Airbnb Sync Status Card -->
+            <div class="kpi-card sync-card">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">8/12</div>
+                        <div class="kpi-label">Properties Synced</div>
+                    </div>
+                    <div class="kpi-icon orange" style="background: rgba(255,255,255,0.2);">🔄</div>
+                </div>
+                <div class="sync-status">
+                    <span class="sync-indicator"></span>
+                    <span>Last synced: 3 minutes ago</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue Trend Chart -->
+        <div class="chart-section">
+            <div class="chart-header">
+                <h2 class="chart-title">📈 Revenue Trend</h2>
+                <div class="chart-filters">
+                    <button class="filter-btn">3M</button>
+                    <button class="filter-btn active">6M</button>
+                    <button class="filter-btn">1Y</button>
+                    <button class="filter-btn">All</button>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <svg class="chart-svg" viewBox="0 0 800 250">
+                    <!-- Grid lines -->
+                    <line x1="50" y1="200" x2="750" y2="200" class="chart-grid"/>
+                    <line x1="50" y1="150" x2="750" y2="150" class="chart-grid"/>
+                    <line x1="50" y1="100" x2="750" y2="100" class="chart-grid"/>
+                    <line x1="50" y1="50" x2="750" y2="50" class="chart-grid"/>
+
+                    <!-- Revenue line -->
+                    <polyline points="50,180 150,160 250,140 350,120 450,100 550,90 650,70" class="chart-line"/>
+
+                    <!-- Data points -->
+                    <circle cx="50" cy="180" r="6" class="chart-dot"/>
+                    <circle cx="150" cy="160" r="6" class="chart-dot"/>
+                    <circle cx="250" cy="140" r="6" class="chart-dot"/>
+                    <circle cx="350" cy="120" r="6" class="chart-dot"/>
+                    <circle cx="450" cy="100" r="6" class="chart-dot"/>
+                    <circle cx="550" cy="90" r="6" class="chart-dot"/>
+                    <circle cx="650" cy="70" r="6" class="chart-dot"/>
+
+                    <!-- Labels -->
+                    <text x="50" y="230" class="chart-label" text-anchor="middle">Jan</text>
+                    <text x="150" y="230" class="chart-label" text-anchor="middle">Feb</text>
+                    <text x="250" y="230" class="chart-label" text-anchor="middle">Mar</text>
+                    <text x="350" y="230" class="chart-label" text-anchor="middle">Apr</text>
+                    <text x="450" y="230" class="chart-label" text-anchor="middle">May</text>
+                    <text x="550" y="230" class="chart-label" text-anchor="middle">Jun</text>
+                    <text x="650" y="230" class="chart-label" text-anchor="middle">Jul</text>
+
+                    <!-- Y-axis labels -->
+                    <text x="30" y="205" class="chart-label">£0</text>
+                    <text x="30" y="155" class="chart-label">£10k</text>
+                    <text x="30" y="105" class="chart-label">£15k</text>
+                    <text x="30" y="55" class="chart-label">£20k</text>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Properties Table -->
+        <div class="properties-section">
+            <div class="section-header">
+                <h2 class="section-title">🏠 Your Properties</h2>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-secondary">⚙️ Filter</button>
+                    <a href="addProperty.html" class="btn btn-primary">+ Add Property</a>
+                </div>
+            </div>
+
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Revenue</th>
+                        <th>Revenue Model</th>
+                        <th>Compliance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=1'">
+                        <td>
+                            <div class="property-name">📍 10 Leith Walk</div>
+                            <div class="property-meta">
+                                STL | <span class="sync-badge airbnb">🔄 Synced 5m ago</span>
+                            </div>
+                        </td>
+                        <td><strong>£2,100</strong></td>
+                        <td><span class="model-badge percentage">20% Commission</span></td>
+                        <td><span class="status-badge valid">✅ Valid</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=2'">
+                        <td>
+                            <div class="property-name">📍 5 Easter Road</div>
+                            <div class="property-meta">
+                                Long-term | <span class="sync-badge manual">✏️ Manual entry</span>
+                            </div>
+                        </td>
+                        <td><strong>£1,200</strong></td>
+                        <td><span class="model-badge fixed">Fixed Rent</span></td>
+                        <td><span class="status-badge expiring">⚠️ Expiring</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=3'">
+                        <td>
+                            <div class="property-name">📍 22 Ocean Drive</div>
+                            <div class="property-meta">
+                                STL | <span class="sync-badge airbnb">🔄 Synced 3m ago</span> | 🔔 2 new bookings
+                            </div>
+                        </td>
+                        <td><strong>£2,800</strong></td>
+                        <td><span class="model-badge percentage">20% Commission</span></td>
+                        <td><span class="status-badge expired">❌ Expired</span></td>
+                        <td><span class="status-badge active">Vacant</span></td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=4'">
+                        <td>
+                            <div class="property-name">📍 8 Dalry Road</div>
+                            <div class="property-meta">
+                                Long-term | <span class="sync-badge manual">✏️ Manual entry</span>
+                            </div>
+                        </td>
+                        <td><strong>£950</strong></td>
+                        <td><span class="model-badge fixed">Fixed Rent</span></td>
+                        <td><span class="status-badge valid">✅ Valid</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        // Mobile Navigation
+        function openMobileNav() {
+            document.getElementById('mobileNav').classList.add('open');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
+        // Close on backdrop click
+        document.getElementById('mobileNav')?.addEventListener('click', (e) => {
+            if (e.target.id === 'mobileNav') closeMobileNav();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileNav();
+        });
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (!avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

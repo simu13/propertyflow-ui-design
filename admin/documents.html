@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - PropertyFlow Technologies Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* Mobile menu button - hidden on desktop */
+        .mobile-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .mobile-menu-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        body[data-role="landlord"] .admin-only {
+            display: none !important;
+        }
+
+        body[data-role="admin"] .landlord-only {
+            display: none !important;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        .btn-xs {
+            padding: 0.45rem 0.6rem;
+            font-size: 0.8rem;
+            border-radius: 0.5rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: #eff6ff; }
+        .stat-icon.green { background: #f0fdf4; }
+        .stat-icon.orange { background: #fff7ed; }
+        .stat-icon.red { background: #fef2f2; }
+
+        .stat-content { flex: 1; }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Alert */
+        .alert {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 1.25rem 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-left {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .alert-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+            flex: 0 0 auto;
+        }
+
+        .alert h2 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert p {
+            color: #6b7280;
+            line-height: 1.45;
+            font-size: 0.95rem;
+        }
+
+        .alert ul {
+            margin-top: 0.75rem;
+            padding-left: 1.25rem;
+            color: #374151;
+            display: grid;
+            gap: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .alert-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .search-bar {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            background: #f9fafb;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            background: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 170px;
+        }
+
+        .filter-select:hover { border-color: #d1d5db; }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Segmented */
+        .segmented {
+            display: inline-flex;
+            gap: 0.25rem;
+            padding: 0.25rem;
+            background: #f3f4f6;
+            border-radius: 9999px;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 0.5rem 0.85rem;
+            border-radius: 9999px;
+            color: #6b7280;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .seg-btn.active {
+            background: white;
+            color: #111827;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Table */
+        .docs-section {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 800;
+        }
+
+        .table-subtitle {
+            margin-top: 0.25rem;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 980px;
+        }
+
+        th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            vertical-align: top;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .doc-title {
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .doc-meta {
+            color: #6b7280;
+            font-size: 0.875rem;
+            display: grid;
+            gap: 0.15rem;
+        }
+
+        .doc-file {
+            display: inline-flex;
+            gap: 0.5rem;
+            align-items: center;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .doc-file:hover { text-decoration: underline; }
+
+        .muted {
+            color: #9ca3af;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-valid { background: #dcfce7; color: #166534; }
+        .status-expiring { background: #fef3c7; color: #92400e; }
+        .status-expired { background: #fee2e2; color: #991b1b; }
+        .status-missing { background: #e5e7eb; color: #374151; }
+
+        .action-group {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: #2563eb;
+        }
+
+        /* Bulk Bar */
+        .bulk-bar {
+            position: sticky;
+            bottom: 1rem;
+            margin-top: 1rem;
+            background: rgba(17, 24, 39, 0.96);
+            color: white;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            z-index: 50;
+        }
+
+        .bulk-bar strong { font-weight: 800; }
+
+        .bulk-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .bulk-bar .btn-secondary {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.18);
+            color: white;
+        }
+
+        .bulk-bar .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            z-index: 200;
+        }
+
+        .modal[open] {
+            display: flex;
+        }
+
+        .modal-card {
+            width: min(720px, 100%);
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            border: 1px solid #e5e7eb;
+        }
+
+        .modal-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            background: #f9fafb;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .modal-body {
+            padding: 1.25rem 1.5rem;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .field {
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .input {
+            padding: 0.8rem 0.9rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .dropzone {
+            border: 2px dashed #d1d5db;
+            border-radius: 12px;
+            padding: 1rem;
+            background: #f9fafb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .dropzone strong {
+            font-weight: 900;
+        }
+
+        .dropzone p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .modal-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-footer small {
+            color: #6b7280;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success { border-left: 4px solid #059669; }
+        .toast.error { border-left: 4px solid #dc2626; }
+        .toast.info { border-left: 4px solid #2563eb; }
+
+        .toast-icon { font-size: 1.25rem; }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; margin-bottom: 0.125rem; }
+        .toast-message { font-size: 0.875rem; color: #6b7280; }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 900px) {
+            .header { padding: 0 1rem; }
+            .container { padding: 1rem; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            table { min-width: 920px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="bookings.html" class="nav-link">Calendar</a>
+            <a href="landlords.html" class="nav-link">Landlords</a>
+            <a href="documents.html" class="nav-link active">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="openMobileNav()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                🔔
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <div>
+                <h1>📄 Documents</h1>
+                <p>Compliance and document storage across your portfolio</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn btn-secondary admin-only" type="button" id="exportBtn">Export</button>
+                <button class="btn btn-primary admin-only" type="button" id="openUpload">+ Upload</button>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon blue">📁</div>
+                <div class="stat-content">
+                    <div class="stat-value">38</div>
+                    <div class="stat-label">Documents Stored</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value">31</div>
+                    <div class="stat-label">Valid</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠️</div>
+                <div class="stat-content">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label">Expiring Soon</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">❌</div>
+                <div class="stat-content">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Missing / Expired</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="alert" aria-label="Compliance overview">
+            <div class="alert-left">
+                <div class="alert-icon">⚠️</div>
+                <div>
+                    <h2>Action Required</h2>
+                    <p>Some properties are non‑compliant due to missing/expired certificates.</p>
+                    <ul>
+                        <li><strong>EICR</strong> missing for <strong>1</strong> property</li>
+                        <li><strong>Gas Safety</strong> expires within 35 days for <strong>2</strong> properties</li>
+                        <li><strong>Smoke &amp; CO check</strong> not logged this month for <strong>1</strong> property</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="alert-actions">
+                <button class="btn btn-secondary" type="button">View non‑compliant</button>
+                <button class="btn btn-secondary admin-only" type="button">Send reminders</button>
+            </div>
+        </section>
+
+        <section class="filters" aria-label="Document filters">
+            <div class="search-bar">
+                <span class="search-icon">🔎</span>
+                <input type="text" placeholder="Search by property, document, filename..." aria-label="Search documents">
+            </div>
+
+            <div class="filter-group">
+                <select class="filter-select" aria-label="Filter by property">
+                    <option>All properties</option>
+                    <option>10 Leith Walk (EH6)</option>
+                    <option>221 Princes St (EH2)</option>
+                    <option>14 High St (EH1)</option>
+                </select>
+
+                <select class="filter-select" aria-label="Filter by type">
+                    <option>All types</option>
+                    <option>EPC</option>
+                    <option>Gas Safety</option>
+                    <option>EICR</option>
+                    <option>Insurance</option>
+                    <option>License</option>
+                </select>
+
+                <select class="filter-select" aria-label="Filter by status">
+                    <option>All statuses</option>
+                    <option>Valid</option>
+                    <option>Expiring soon</option>
+                    <option>Expired</option>
+                    <option>Missing</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="docs-section" aria-label="Document library">
+            <div class="table-header">
+                <div>
+                    <div class="table-title">Document Library</div>
+                    <div class="table-subtitle">Required certificates and additional property documents</div>
+                </div>
+
+                <div class="segmented" role="tablist" aria-label="Document categories">
+                    <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-view="required">Required</button>
+                    <button class="seg-btn" type="button" role="tab" aria-selected="false" data-view="additional">Additional</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <!-- Required -->
+                <div class="docs-view" data-view-panel="required">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="admin-only" style="width: 44px;">
+                                    <input class="checkbox admin-only" type="checkbox" id="selectAll" aria-label="Select all">
+                                </th>
+                                <th>Property</th>
+                                <th>Document</th>
+                                <th>Status</th>
+                                <th>Valid Until</th>
+                                <th>Uploaded</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">10 Leith Walk, EH6</div>
+                                    <div class="doc-meta">Short‑Term Let • 3 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">✅ EPC Certificate</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">energy_cert_2024.pdf</a>
+                                        <span>Uploaded: 2024‑06‑15</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-valid">✅ Valid</span></td>
+                                <td>2029‑06‑15</td>
+                                <td>2024‑06‑15</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-secondary btn-xs admin-only" type="button">✏️ Edit</button>
+                                        <button class="btn btn-danger btn-xs admin-only" type="button">🗑️ Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">10 Leith Walk, EH6</div>
+                                    <div class="doc-meta">Short‑Term Let • 3 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">⚠️ Gas Safety Certificate</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">gas_safety_2024.pdf</a>
+                                        <span>Reminder: auto‑notify 30 days before expiry</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-expiring">⚠️ Expiring</span></td>
+                                <td><strong>2025‑01‑20</strong> <span class="muted">(35 days)</span></td>
+                                <td>2024‑01‑20</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-secondary btn-xs admin-only" type="button">✉️ Remind</button>
+                                        <button class="btn btn-secondary btn-xs admin-only" type="button">✏️ Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">221 Princes St, EH2</div>
+                                    <div class="doc-meta">Long‑Term • 2 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">❌ EICR (Electrical Safety)</div>
+                                    <div class="doc-meta">
+                                        <span class="muted">No document uploaded</span>
+                                        <span class="muted">This property is non‑compliant</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-expired">❌ Missing</span></td>
+                                <td class="muted">—</td>
+                                <td class="muted">—</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-primary btn-xs admin-only" type="button" data-upload="EICR">⬆️ Upload</button>
+                                        <button class="btn btn-secondary btn-xs admin-only" type="button">Assign</button>
+                                        <span class="landlord-only muted" style="font-size: 0.8rem;">Awaiting admin upload</span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">14 High St, EH1</div>
+                                    <div class="doc-meta">Short‑Term Let • 1 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">✅ Buildings Insurance</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">insurance_policy_2024.pdf</a>
+                                        <span>Uploaded: 2024‑08‑30</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-valid">✅ Valid</span></td>
+                                <td>2025‑08‑30</td>
+                                <td>2024‑08‑30</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-secondary btn-xs admin-only" type="button">✏️ Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">10 Leith Walk, EH6</div>
+                                    <div class="doc-meta">Short‑Term Let • 3 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">✅ Short‑Term Let License</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">stl_license_edinburgh.pdf</a>
+                                        <span>Uploaded: 2023‑03‑15</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-valid">✅ Valid</span></td>
+                                <td>2026‑03‑15</td>
+                                <td>2023‑03‑15</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-secondary btn-xs admin-only" type="button">✏️ Edit</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Additional -->
+                <div class="docs-view" data-view-panel="additional" hidden>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="admin-only" style="width: 44px;">
+                                    <input class="checkbox admin-only" type="checkbox" id="selectAllAdditional" aria-label="Select all">
+                                </th>
+                                <th>Property</th>
+                                <th>Document</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">10 Leith Walk, EH6</div>
+                                    <div class="doc-meta">Short‑Term Let • 3 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">Floor Plan</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">floor_plan.pdf</a>
+                                        <span>Uploaded: 2024‑02‑11</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-missing">📎 Stored</span></td>
+                                <td class="muted">Used for listings and brochures</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-danger btn-xs admin-only" type="button">🗑️ Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">221 Princes St, EH2</div>
+                                    <div class="doc-meta">Long‑Term • 2 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">Property Deed</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">deed_2020.pdf</a>
+                                        <span>Uploaded: 2020‑08‑01</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-missing">📎 Stored</span></td>
+                                <td class="muted">Ownership proof</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-danger btn-xs admin-only" type="button">🗑️ Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">14 High St, EH1</div>
+                                    <div class="doc-meta">Short‑Term Let • 1 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">Inventory List</div>
+                                    <div class="doc-meta">
+                                        <a href="#" class="doc-file">inventory.pdf</a>
+                                        <span>Uploaded: 2024‑04‑12</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-missing">📎 Stored</span></td>
+                                <td class="muted">Appliances, furniture, condition notes</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-secondary btn-xs" type="button">👁️ View</button>
+                                        <button class="btn btn-secondary btn-xs" type="button">⬇️ Download</button>
+                                        <button class="btn btn-danger btn-xs admin-only" type="button">🗑️ Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="admin-only"><input class="checkbox admin-only row-select" type="checkbox" aria-label="Select row"></td>
+                                <td>
+                                    <div class="doc-title">10 Leith Walk, EH6</div>
+                                    <div class="doc-meta">Short‑Term Let • 3 Bed</div>
+                                </td>
+                                <td>
+                                    <div class="doc-title">Key Handover Notes</div>
+                                    <div class="doc-meta">
+                                        <span class="muted">No document uploaded</span>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-missing">➕ Optional</span></td>
+                                <td class="muted">Recommended for cleaner/agent</td>
+                                <td>
+                                    <div class="action-group">
+                                        <button class="btn btn-primary btn-xs admin-only" type="button">⬆️ Upload</button>
+                                        <span class="landlord-only muted" style="font-size: 0.8rem;">Optional document</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div class="bulk-bar admin-only" id="bulkBar" hidden>
+            <div><strong><span id="selectedCount">0</span></strong> selected</div>
+            <div class="bulk-actions">
+                <button class="btn btn-secondary btn-xs" type="button" id="bulkRemind">✉️ Remind</button>
+                <button class="btn btn-secondary btn-xs" type="button" id="bulkExport">⬇️ Export</button>
+                <button class="btn btn-danger btn-xs" type="button" id="bulkDelete">🗑️ Delete</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title" id="uploadTitle">Upload Document</div>
+                <button class="icon-btn" type="button" id="closeUpload" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="docProperty">Property</label>
+                        <select class="input" id="docProperty">
+                            <option>10 Leith Walk, EH6</option>
+                            <option>221 Princes St, EH2</option>
+                            <option>14 High St, EH1</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="docType">Document Type</label>
+                        <select class="input" id="docType">
+                            <option>EPC Certificate</option>
+                            <option>Gas Safety Certificate</option>
+                            <option>EICR (Electrical Safety)</option>
+                            <option>Buildings Insurance</option>
+                            <option>Short‑Term Let License</option>
+                            <option>Other / Additional</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="docExpiry">Expiry Date (if applicable)</label>
+                        <input class="input" id="docExpiry" type="date">
+                    </div>
+                    <div class="field admin-only">
+                        <label for="docVerified">Admin Options</label>
+                        <select class="input" id="docVerified">
+                            <option>Not verified</option>
+                            <option>Verified</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="dropzone">
+                    <div>
+                        <strong>Drag &amp; drop</strong> your file here
+                        <p>PDF recommended • Max 10MB</p>
+                    </div>
+                    <button class="btn btn-secondary" type="button">Choose file</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <small>Uploads are stored securely and used for compliance reminders.</small>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end;">
+                    <button class="btn btn-secondary" type="button" id="cancelUpload">Cancel</button>
+                    <button class="btn btn-primary" type="button" id="submitUpload">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✓', error: '✕', info: 'ℹ' };
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type] || icons.info}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        // Auto-detect admin mode from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true';
+
+        // Set role based on URL parameter
+        document.body.setAttribute('data-role', isAdmin ? 'admin' : 'landlord');
+
+        // Category segmented control
+        document.querySelectorAll('.seg-btn[data-view]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const view = btn.dataset.view;
+                document.querySelectorAll('.seg-btn[data-view]').forEach(b => {
+                    b.classList.toggle('active', b === btn);
+                    b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+                });
+
+                document.querySelectorAll('.docs-view[data-view-panel]').forEach(panel => {
+                    const isActive = panel.dataset.viewPanel === view;
+                    panel.hidden = !isActive;
+                });
+
+                // Clear selections when switching view
+                document.querySelectorAll('.row-select').forEach(cb => { cb.checked = false; });
+                const selectAll = document.getElementById('selectAll');
+                if (selectAll) selectAll.checked = false;
+                updateBulkBar();
+            });
+        });
+
+        // Upload modal
+        const uploadModal = document.getElementById('uploadModal');
+        const openUpload = document.getElementById('openUpload');
+        const closeUpload = document.getElementById('closeUpload');
+        const cancelUpload = document.getElementById('cancelUpload');
+        const submitUpload = document.getElementById('submitUpload');
+        const docType = document.getElementById('docType');
+
+        function openUploadModal(presetType) {
+            if (presetType && docType) {
+                const option = Array.from(docType.options).find(o => o.textContent.includes(presetType));
+                if (option) docType.value = option.value;
+            }
+            uploadModal.setAttribute('open', '');
+        }
+
+        function closeUploadModal() {
+            uploadModal.removeAttribute('open');
+        }
+
+        openUpload.addEventListener('click', () => openUploadModal());
+        closeUpload.addEventListener('click', closeUploadModal);
+        cancelUpload.addEventListener('click', closeUploadModal);
+
+        uploadModal.addEventListener('click', (e) => {
+            if (e.target === uploadModal) closeUploadModal();
+        });
+
+        document.querySelectorAll('[data-upload]').forEach(btn => {
+            btn.addEventListener('click', () => openUploadModal(btn.dataset.upload));
+        });
+
+        submitUpload.addEventListener('click', () => {
+            showToast('Upload Complete', 'Document uploaded successfully. Compliance status updated.', 'success');
+            closeUploadModal();
+        });
+
+        // Bulk select (admin-only)
+        const bulkBar = document.getElementById('bulkBar');
+        const selectedCount = document.getElementById('selectedCount');
+        const selectAll = document.getElementById('selectAll');
+
+        function updateBulkBar() {
+            const role = document.body.getAttribute('data-role') || 'landlord';
+            if (role !== 'admin') {
+                bulkBar.hidden = true;
+                selectedCount.textContent = '0';
+                return;
+            }
+
+            const activePanel = Array.from(document.querySelectorAll('.docs-view[data-view-panel]')).find(p => !p.hidden);
+            const checkboxes = activePanel ? Array.from(activePanel.querySelectorAll('.row-select')) : [];
+            const count = checkboxes.filter(cb => cb.checked).length;
+
+            selectedCount.textContent = String(count);
+            bulkBar.hidden = count === 0;
+        }
+
+        if (selectAll) {
+            selectAll.addEventListener('change', () => {
+                const activePanel = Array.from(document.querySelectorAll('.docs-view[data-view-panel]')).find(p => !p.hidden);
+                const checkboxes = activePanel ? Array.from(activePanel.querySelectorAll('.row-select')) : [];
+                checkboxes.forEach(cb => { cb.checked = selectAll.checked; });
+                updateBulkBar();
+            });
+        }
+
+        document.querySelectorAll('.row-select').forEach(cb => {
+            cb.addEventListener('change', updateBulkBar);
+        });
+
+        document.getElementById('bulkDelete')?.addEventListener('click', () => showToast('Documents Deleted', 'Selected documents have been deleted.', 'success'));
+        document.getElementById('bulkExport')?.addEventListener('click', () => showToast('Export Started', 'Documents are being exported. Download will start shortly.', 'info'));
+        document.getElementById('bulkRemind')?.addEventListener('click', () => showToast('Reminders Sent', 'Reminder notifications have been sent.', 'success'));
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>
+

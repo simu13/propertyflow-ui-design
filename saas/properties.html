@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - PropertyFlow Technologies Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .mobile-menu-btn:hover { background: #f3f4f6; }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .mobile-nav.open { display: block; }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: white;
+            padding: 1.5rem;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: #f3f4f6;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links .nav-link { padding: 1rem; }
+
+        /* Focus States */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1rem;
+            z-index: 1000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .skip-link:focus { top: 0; }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            background: white;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 150px;
+        }
+
+        .filter-select:hover {
+            border-color: #d1d5db;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.25rem;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue {
+            background: #eff6ff;
+        }
+
+        .stat-icon.green {
+            background: #f0fdf4;
+        }
+
+        .stat-icon.purple {
+            background: #faf5ff;
+        }
+
+        .stat-icon.orange {
+            background: #fff7ed;
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Properties Table */
+        .properties-section {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            background: #f3f4f6;
+            padding: 0.25rem;
+            border-radius: 0.5rem;
+        }
+
+        .view-btn {
+            padding: 0.5rem 0.75rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .view-btn.active {
+            background: white;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .property-table th {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .property-table td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .property-table tr:hover {
+            background: #f9fafb;
+        }
+
+        .property-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .property-cell {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .property-image {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .property-info {
+            flex: 1;
+        }
+
+        .property-name {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-meta {
+            font-size: 0.875rem;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .sync-badge.airbnb {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .sync-badge.manual {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .model-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .model-badge.percentage {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .model-badge.fixed {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-badge.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge.vacant {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .compliance-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .compliance-badge.valid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .compliance-badge.expiring {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .compliance-badge.expired {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .revenue-cell {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .action-menu {
+            position: relative;
+        }
+
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        /* Pagination */
+        .pagination {
+            padding: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pagination-info {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .pagination-controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .page-btn {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .page-btn:hover {
+            background: #f9fafb;
+        }
+
+        .page-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-description {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .property-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* New Booking Indicator */
+        .new-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            background: #fef2f2;
+            color: #dc2626;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            animation: pulse-bg 2s infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% {
+                background: #fef2f2;
+            }
+            50% {
+                background: #fee2e2;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+        }
+
+        .tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 0.75rem;
+            background: #1f2937;
+            color: white;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            margin-bottom: 0.5rem;
+            z-index: 1000;
+        }
+
+        /* Clickable Rows */
+        .clickable-row {
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .clickable-row:hover {
+            background: #eff6ff !important;
+        }
+
+        /* User Dropdown */
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .notification-icon {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="logo">PROPERTYFLOW</div>
+                <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link active">Properties</a>
+                <a href="bookings.html" class="nav-link">Bookings</a>
+                
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link active">Properties</a>
+            <a href="bookings.html" class="nav-link">Bookings</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <button class="mobile-menu-btn" onclick="openMobileNav()" aria-label="Toggle menu">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                🔔
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>🏠 Your Properties</h1>
+            <p>Manage and monitor all your properties in one place</p>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon blue">📍</div>
+                <div class="stat-content">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Total Properties</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-content">
+                    <div class="stat-value">10</div>
+                    <div class="stat-label">Active</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠️</div>
+                <div class="stat-content">
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Vacant</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🔄</div>
+                <div class="stat-content">
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Synced w/ Airbnb</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search properties by address, postcode...">
+            </div>
+
+            <div class="filter-group">
+                <select class="filter-select">
+                    <option>All Landlords</option>
+                    <option>John Smith (4 properties)</option>
+                    <option>Sarah Wilson (3 properties)</option>
+                    <option>David Brown (2 properties)</option>
+                    <option>Emma Thompson (2 properties)</option>
+                    <option>Michael Chen (1 property)</option>
+                </select>
+
+                <select class="filter-select">
+                    <option>All Types</option>
+                    <option>Short-term Let</option>
+                    <option>Long-term Let</option>
+                </select>
+
+                <select class="filter-select">
+                    <option>All Revenue Models</option>
+                    <option>20% Commission</option>
+                    <option>Fixed Rent</option>
+                </select>
+
+                <select class="filter-select">
+                    <option>All Statuses</option>
+                    <option>Active</option>
+                    <option>Vacant</option>
+                </select>
+
+                <button class="btn btn-secondary">
+                    ⚙️ More Filters
+                </button>
+
+                <a class="btn btn-primary" href="addProperty.html">
+                    + Add Property
+                </a>
+            </div>
+        </div>
+
+        <!-- Properties Table -->
+        <div class="properties-section">
+            <div class="table-header">
+                <div class="table-title">All Properties</div>
+                <div class="view-toggle">
+                    <button class="view-btn active">📋 List</button>
+                    <button class="view-btn">🗂️ Grid</button>
+                    <button class="view-btn">🗺️ Map</button>
+                </div>
+            </div>
+
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Revenue</th>
+                        <th>Revenue Model</th>
+                        <th>Compliance</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=1'">
+                        <td>
+                            <div class="property-cell">
+                                <div class="property-image">🏠</div>
+                                <div class="property-info">
+                                    <div class="property-name">
+                                        10 Leith Walk, Edinburgh
+                                        <span class="new-indicator">🔔 2 new</span>
+                                    </div>
+                                    <div class="property-meta">
+                                        STL · 3 Beds · EH7 5AB
+                                        <span class="sync-badge airbnb">🔄 Synced 5m ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="revenue-cell">£2,100<span style="font-size: 0.875rem; color: #6b7280;">/mo</span></td>
+                        <td><span class="model-badge percentage">20% Commission</span></td>
+                        <td><span class="compliance-badge valid">✅ Valid</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                        <td>
+                            <button class="action-btn" onclick="event.stopPropagation();" data-tooltip="More options">⋯</button>
+                        </td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=2'">
+                        <td>
+                            <div class="property-cell">
+                                <div class="property-image">🏢</div>
+                                <div class="property-info">
+                                    <div class="property-name">5 Easter Road, Edinburgh</div>
+                                    <div class="property-meta">
+                                        Long-term · 2 Beds · EH7 5QA
+                                        <span class="sync-badge manual">✏️ Manual entry</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="revenue-cell">£1,200<span style="font-size: 0.875rem; color: #6b7280;">/mo</span></td>
+                        <td><span class="model-badge percentage">20% Commission</span></td>
+                        <td><span class="compliance-badge expiring">⚠️ Expiring Soon</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                        <td>
+                            <button class="action-btn" onclick="event.stopPropagation();" data-tooltip="More options">⋯</button>
+                        </td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=3'">
+                        <td>
+                            <div class="property-cell">
+                                <div class="property-image">🏘️</div>
+                                <div class="property-info">
+                                    <div class="property-name">22 Ocean Drive, Edinburgh</div>
+                                    <div class="property-meta">
+                                        STL · 4 Beds · EH6 6JL
+                                        <span class="sync-badge airbnb">🔄 Synced 3m ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="revenue-cell">£9,800<span style="font-size: 0.875rem; color: #6b7280;">/mo</span></td>
+                        <td><span class="model-badge fixed">Fixed Rent</span></td>
+                        <td><span class="compliance-badge expired">❌ Expired</span></td>
+                        <td><span class="status-badge vacant">Vacant</span></td>
+                        <td>
+                            <button class="action-btn" onclick="event.stopPropagation();" data-tooltip="More options">⋯</button>
+                        </td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=4'">
+                        <td>
+                            <div class="property-cell">
+                                <div class="property-image">🏠</div>
+                                <div class="property-info">
+                                    <div class="property-name">8 Dalry Road, Edinburgh</div>
+                                    <div class="property-meta">
+                                        Long-term · 2 Beds · EH11 2AX
+                                        <span class="sync-badge manual">✏️ Manual entry</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="revenue-cell">£950<span style="font-size: 0.875rem; color: #6b7280;">/mo</span></td>
+                        <td><span class="model-badge fixed">Fixed Rent</span></td>
+                        <td><span class="compliance-badge valid">✅ Valid</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                        <td>
+                            <button class="action-btn" onclick="event.stopPropagation();" data-tooltip="More options">⋯</button>
+                        </td>
+                    </tr>
+
+                    <tr class="clickable-row" onclick="window.location='propertyDetail.html?id=5'">
+                        <td>
+                            <div class="property-cell">
+                                <div class="property-image">🏡</div>
+                                <div class="property-info">
+                                    <div class="property-name">15 High Street, Edinburgh</div>
+                                    <div class="property-meta">
+                                        STL · 1 Bed · EH1 1SR
+                                        <span class="sync-badge airbnb">🔄 Synced 8m ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="revenue-cell">£1,500<span style="font-size: 0.875rem; color: #6b7280;">/mo</span></td>
+                        <td><span class="model-badge percentage">20% Commission</span></td>
+                        <td><span class="compliance-badge valid">✅ Valid</span></td>
+                        <td><span class="status-badge active">Active</span></td>
+                        <td>
+                            <button class="action-btn" onclick="event.stopPropagation();" data-tooltip="More options">⋯</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-info">Showing 1-5 of 12 properties</div>
+                <div class="pagination-controls">
+                    <button class="page-btn" disabled>← Previous</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function openMobileNav() {
+            document.getElementById('mobileNav').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('mobileNav')?.addEventListener('click', (e) => {
+            if (e.target.id === 'mobileNav') closeMobileNav();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileNav();
+        });
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (!avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

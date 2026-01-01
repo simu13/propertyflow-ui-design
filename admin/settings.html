@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - PropertyFlow Technologies Ltd</title>
+    <style>
+        :root {
+            /* Primary - Blue */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-500: #2563eb;
+            --primary-600: #1d4ed8;
+            --primary-700: #1e40af;
+
+            /* Neutral - Gray */
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Success - Green */
+            --success-50: #dcfce7;
+            --success-500: #059669;
+            --success-600: #047857;
+            --success-700: #166534;
+
+            /* Error - Red */
+            --error-50: #fef2f2;
+            --error-100: #fee2e2;
+            --error-500: #ef4444;
+            --error-600: #dc2626;
+            --error-700: #991b1b;
+
+            /* Warning - Amber */
+            --warning-50: #fef3c7;
+            --warning-100: #fde68a;
+            --warning-500: #f59e0b;
+            --warning-700: #92400e;
+
+            /* Purple */
+            --purple-50: #f3e8ff;
+            --purple-500: #9333ea;
+
+            /* Orange */
+            --orange-50: #ffedd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Model-based visibility */
+        body[data-model="fixed-rent"] .commission-only {
+            display: none !important;
+        }
+
+        body[data-model="commission"] .fixed-rent-only {
+            display: none !important;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .dropdown-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+
+        .dropdown-item:last-child {
+            border-radius: 0 0 8px 8px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .mobile-menu-btn:hover { background: #f3f4f6; }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .mobile-nav.open { display: block; }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: white;
+            padding: 1.5rem;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: #f3f4f6;
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links .nav-link {
+            padding: 1rem;
+        }
+
+        /* Focus States */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 0.75rem 1rem;
+            z-index: 1000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .skip-link:focus { top: 0; }
+
+        /* Main Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .settings-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .settings-sidebar {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 1rem;
+            height: fit-content;
+            position: sticky;
+            top: 96px;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            color: #374151;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .sidebar-link:hover {
+            background: #f3f4f6;
+        }
+
+        .sidebar-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .sidebar-link .icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: #e5e7eb;
+            margin: 0.75rem 0;
+        }
+
+        /* Settings Content */
+        .settings-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .page-header {
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-header p {
+            color: #6b7280;
+        }
+
+        /* Settings Card */
+        .settings-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .card-subtitle {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 700;
+            position: relative;
+        }
+
+        .avatar-edit {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 28px;
+            height: 28px;
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .profile-info h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-info p {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.75rem;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .form-grid.single {
+            grid-template-columns: 1fr;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .field.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .input {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .input:disabled {
+            background: #f3f4f6;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon .input {
+            padding-left: 2.75rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        select.input {
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .card-footer {
+            padding: 1rem 1.5rem;
+            background: #f9fafb;
+            border-top: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.75rem;
+        }
+
+        /* Bank Account Card */
+        .bank-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .bank-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bank-icon {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .bank-details h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .bank-details p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .bank-status {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: #059669;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        /* Notification Settings */
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .notification-info p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .notification-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Toggle Switch */
+        .toggle {
+            position: relative;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            transition: 0.3s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .toggle input:checked + .toggle-slider {
+            background-color: #2563eb;
+        }
+
+        .toggle input:checked + .toggle-slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Security Section */
+        .security-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .security-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .security-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .security-icon {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+        }
+
+        .security-details h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .security-details p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .badge-enabled {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-disabled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Connected Accounts */
+        .connected-account {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .connected-account:last-child {
+            margin-bottom: 0;
+        }
+
+        .account-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .account-logo {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .account-details h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .account-details p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .account-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.connected {
+            background: #10b981;
+        }
+
+        .status-dot.disconnected {
+            background: #d1d5db;
+        }
+
+        /* Danger Zone */
+        .danger-zone {
+            border-color: #fecaca;
+        }
+
+        .danger-zone .card-header {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        .danger-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #fee2e2;
+        }
+
+        .danger-item:last-child {
+            border-bottom: none;
+        }
+
+        .danger-info h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .danger-info p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Success Message */
+        .success-toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #059669;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .success-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .settings-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-sidebar {
+                position: static;
+            }
+
+            .sidebar-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .sidebar-divider {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full-width {
+                grid-column: span 1;
+            }
+
+            .header {
+                padding: 0 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body data-model="commission">
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="logo">PROPERTYFLOW</div>
+                <button class="mobile-nav-close" aria-label="Close menu" onclick="closeMobileNav()">✕</button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link">Properties</a>
+                <a href="bookings.html" class="nav-link">Calendar</a>
+                <a href="landlords.html" class="nav-link">Landlords</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="bookings.html" class="nav-link">Calendar</a>
+            <a href="landlords.html" class="nav-link">Landlords</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="openMobileNav()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                🔔
+                <span class="notification-badge"></span>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <div class="settings-layout">
+            <!-- Sidebar -->
+            <aside class="settings-sidebar" role="complementary">
+                <nav class="sidebar-nav">
+                    <a href="#profile" class="sidebar-link active">
+                        <span class="icon">👤</span>
+                        <span>Profile</span>
+                    </a>
+                    <a href="#bank" class="sidebar-link">
+                        <span class="icon">🏦</span>
+                        <span>Bank Account</span>
+                    </a>
+                    <a href="#notifications" class="sidebar-link">
+                        <span class="icon">🔔</span>
+                        <span>Notifications</span>
+                    </a>
+                    <a href="#security" class="sidebar-link">
+                        <span class="icon">🔒</span>
+                        <span>Security</span>
+                    </a>
+                    <div class="sidebar-divider"></div>
+                    <a href="#connected" class="sidebar-link commission-only">
+                        <span class="icon">🔗</span>
+                        <span>Connected Accounts</span>
+                    </a>
+                    <div class="sidebar-divider"></div>
+                    <a href="#danger" class="sidebar-link" style="color: #dc2626;">
+                        <span class="icon">⚠️</span>
+                        <span>Danger Zone</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Manage your account settings and preferences</p>
+                </div>
+
+                <!-- Profile Section -->
+                <section class="settings-card" id="profile">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Profile Information</h3>
+                            <p class="card-subtitle">Update your personal details</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                JS
+                                <div class="avatar-edit" title="Change photo">📷</div>
+                            </div>
+                            <div class="profile-info">
+                                <h2>John Smith</h2>
+                                <p>john.smith@email.com</p>
+                                <span class="profile-badge">
+                                    <span>✓</span> Verified Landlord
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" class="input" value="John">
+                            </div>
+                            <div class="field">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" class="input" value="Smith">
+                            </div>
+                            <div class="field">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="input" value="john.smith@email.com">
+                            </div>
+                            <div class="field">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="input" value="+44 7700 900123">
+                            </div>
+                            <div class="field full-width">
+                                <label for="address">Correspondence Address</label>
+                                <input type="text" id="address" class="input" value="45 High Street, Edinburgh, EH1 1SR">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-secondary">Cancel</button>
+                        <button class="btn btn-primary" onclick="showToast()">Save Changes</button>
+                    </div>
+                </section>
+
+                <!-- Bank Account Section -->
+                <section class="settings-card" id="bank">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Bank Account</h3>
+                            <p class="card-subtitle">Manage your payout bank details</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="bank-card">
+                            <div class="bank-info">
+                                <div class="bank-icon">🏦</div>
+                                <div class="bank-details">
+                                    <h4>Barclays Bank</h4>
+                                    <p>Account ending in ****4521</p>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span class="bank-status">
+                                    <span>✓</span> Primary Account
+                                </span>
+                                <button class="btn btn-secondary btn-sm">Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="accountName">Account Holder Name</label>
+                                <input type="text" id="accountName" class="input" value="John Smith">
+                            </div>
+                            <div class="field">
+                                <label for="sortCode">Sort Code</label>
+                                <input type="text" id="sortCode" class="input" value="20-45-67" placeholder="XX-XX-XX">
+                            </div>
+                            <div class="field">
+                                <label for="accountNumber">Account Number</label>
+                                <input type="text" id="accountNumber" class="input" value="****4521" disabled>
+                                <span class="helper-text">Contact support to change account number</span>
+                            </div>
+                            <div class="field">
+                                <label for="bankName">Bank Name</label>
+                                <input type="text" id="bankName" class="input" value="Barclays Bank" disabled>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: #eff6ff; border-radius: 0.5rem; border: 1px solid #dbeafe;">
+                            <p style="font-size: 0.875rem; color: #1e40af;">
+                                <strong>Weekly Payouts:</strong> Your earnings are automatically transferred every Monday to this account. Typical arrival time is 1-2 business days.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-secondary">Cancel</button>
+                        <button class="btn btn-primary" onclick="showToast()">Update Bank Details</button>
+                    </div>
+                </section>
+
+                <!-- Notifications Section -->
+                <section class="settings-card" id="notifications">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Notification Preferences</h3>
+                            <p class="card-subtitle">Choose how you want to be notified</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="notification-list">
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>New Bookings</h4>
+                                    <p>Get notified when a new booking is made on your property</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Payout Notifications</h4>
+                                    <p>Receive confirmation when weekly payouts are processed</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Compliance Reminders</h4>
+                                    <p>Get alerts when documents are expiring or need renewal</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Weekly Summary</h4>
+                                    <p>Receive a weekly email summarizing your portfolio performance</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Marketing & Updates</h4>
+                                    <p>News about new features and platform updates</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Section -->
+                <section class="settings-card" id="security">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Security</h3>
+                            <p class="card-subtitle">Manage your account security settings</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-icon">🔑</div>
+                                <div class="security-details">
+                                    <h4>Password</h4>
+                                    <p>Last changed 45 days ago</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Change Password</button>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-icon">📱</div>
+                                <div class="security-details">
+                                    <h4>
+                                        Two-Factor Authentication
+                                        <span class="security-badge badge-disabled">Disabled</span>
+                                    </h4>
+                                    <p>Add an extra layer of security to your account</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-sm">Enable 2FA</button>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-icon">📋</div>
+                                <div class="security-details">
+                                    <h4>Active Sessions</h4>
+                                    <p>2 devices currently logged in</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">View Sessions</button>
+                        </div>
+
+                        <div class="security-item">
+                            <div class="security-info">
+                                <div class="security-icon">📜</div>
+                                <div class="security-details">
+                                    <h4>Login History</h4>
+                                    <p>Review recent account activity</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">View History</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Connected Accounts Section - Commission Model Only -->
+                <section class="settings-card commission-only" id="connected">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Connected Accounts</h3>
+                            <p class="card-subtitle">Link your external accounts for automatic sync</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="connected-account">
+                            <div class="account-info">
+                                <div class="account-logo" style="background: #ff5a5f; color: white;">A</div>
+                                <div class="account-details">
+                                    <h4>Airbnb</h4>
+                                    <p>john.smith@email.com • 3 properties synced</p>
+                                </div>
+                            </div>
+                            <div class="account-status">
+                                <span class="status-dot connected"></span>
+                                <span style="color: #059669; font-weight: 600; font-size: 0.875rem;">Connected</span>
+                                <button class="btn btn-secondary btn-sm" style="margin-left: 0.5rem;">Disconnect</button>
+                            </div>
+                        </div>
+
+                        <div class="connected-account">
+                            <div class="account-info">
+                                <div class="account-logo" style="background: #003580; color: white;">B</div>
+                                <div class="account-details">
+                                    <h4>Booking.com</h4>
+                                    <p>Not connected</p>
+                                </div>
+                            </div>
+                            <div class="account-status">
+                                <span class="status-dot disconnected"></span>
+                                <span style="color: #6b7280; font-size: 0.875rem;">Not connected</span>
+                                <button class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Connect</button>
+                            </div>
+                        </div>
+
+                        <div class="connected-account">
+                            <div class="account-info">
+                                <div class="account-logo" style="background: #4285f4; color: white;">G</div>
+                                <div class="account-details">
+                                    <h4>Google Calendar</h4>
+                                    <p>Sync bookings to your calendar</p>
+                                </div>
+                            </div>
+                            <div class="account-status">
+                                <span class="status-dot disconnected"></span>
+                                <span style="color: #6b7280; font-size: 0.875rem;">Not connected</span>
+                                <button class="btn btn-primary btn-sm" style="margin-left: 0.5rem;">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Danger Zone -->
+                <section class="settings-card danger-zone" id="danger">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title" style="color: #991b1b;">Danger Zone</h3>
+                            <p class="card-subtitle">Irreversible and destructive actions</p>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="danger-item">
+                            <div class="danger-info">
+                                <h4>Export All Data</h4>
+                                <p>Download a copy of all your data including properties, bookings, and statements</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm">Export Data</button>
+                        </div>
+
+                        <div class="danger-item">
+                            <div class="danger-info">
+                                <h4>Deactivate Account</h4>
+                                <p>Temporarily disable your account. You can reactivate it later.</p>
+                            </div>
+                            <button class="btn btn-danger btn-sm">Deactivate</button>
+                        </div>
+
+                        <div class="danger-item">
+                            <div class="danger-info">
+                                <h4>Delete Account</h4>
+                                <p>Permanently delete your account and all associated data. This cannot be undone.</p>
+                            </div>
+                            <button class="btn btn-danger btn-sm">Delete Account</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Toast -->
+    <div class="success-toast" id="successToast">
+        <span>✓</span>
+        <span>Changes saved successfully!</span>
+    </div>
+
+    <script>
+        // Mobile Navigation
+        function openMobileNav() {
+            document.getElementById('mobileNav').classList.add('open');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('mobileNav')?.addEventListener('click', (e) => {
+            if (e.target.id === 'mobileNav') closeMobileNav();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileNav();
+        });
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+
+        // Sidebar navigation
+        document.querySelectorAll('.sidebar-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Scroll spy for sidebar
+        const sections = document.querySelectorAll('.settings-card[id]');
+        const sidebarLinks = document.querySelectorAll('.sidebar-link[href^="#"]');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            sidebarLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Success toast
+        function showToast() {
+            const toast = document.getElementById('successToast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

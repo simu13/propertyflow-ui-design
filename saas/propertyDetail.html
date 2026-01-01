@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Detail - PropertyFlow Technologies Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .breadcrumbs a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs-separator {
+            color: #9ca3af;
+        }
+
+        .breadcrumbs-current {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+        }
+
+        .mobile-nav-overlay.open { display: block; }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            padding: 1.5rem;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.open { right: 0; }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Property Header */
+        .property-header {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .property-header-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .property-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .property-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .meta-divider {
+            color: #d1d5db;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-neutral {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .property-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab-list {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 1rem;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #6b7280;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .tab-button:hover {
+            color: #111827;
+        }
+
+        .tab-button.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .tab-content {
+            padding: 2rem;
+        }
+
+        .tab-button:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            border-radius: 10px;
+        }
+
+        .tab-panel[hidden] {
+            display: none;
+        }
+
+        /* Download Statement Section */
+        .download-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .download-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .filter-button {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .filter-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-button.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .custom-date-inputs {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .date-input {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .date-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .download-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Revenue Cards */
+        .revenue-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+        }
+
+        .card-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-footer {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Chart */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .chart {
+            height: 300px;
+            background: linear-gradient(to top, #f9fafb 0%, transparent 100%);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 1rem;
+        }
+
+        .chart-bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+            height: 250px;
+        }
+
+        .chart-bar {
+            width: 24px;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .bar-revenue {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .bar-expense {
+            background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+        }
+
+        .bar-net {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+        }
+
+        .chart-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            font-size: 0.95rem;
+            color: #111827;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .amount-positive {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .amount-negative {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .source-airbnb {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .source-manual {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .action-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success { border-left: 4px solid #059669; }
+        .toast.error { border-left: 4px solid #dc2626; }
+        .toast.info { border-left: 4px solid #2563eb; }
+
+        .toast-icon { font-size: 1.25rem; }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; margin-bottom: 0.125rem; }
+        .toast-message { font-size: 0.875rem; color: #6b7280; }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .property-header-content {
+                grid-template-columns: 1fr;
+            }
+
+            .property-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .revenue-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .download-actions {
+                flex-direction: column;
+            }
+
+            .tab-list {
+                overflow-x: auto;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* User Dropdown */
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-icon {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-left">
+            <div class="logo">PROPERTYFLOW</div>
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link active">Properties</a>
+                <a href="bookings.html" class="nav-link">Bookings</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                <span>🔔</span>
+                <div class="notification-badge"></div>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" title="John Smith" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span class="logo">PROPERTYFLOW</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html" class="active">Properties</a>
+            
+            <a href="bookings.html">Bookings</a>
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" id="main-content" role="main">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="breadcrumbs-separator">/</span>
+            <a href="properties.html">Properties</a>
+            <span class="breadcrumbs-separator">/</span>
+            <span class="breadcrumbs-current">10 Leith Walk</span>
+        </nav>
+
+        <!-- Property Header -->
+        <div class="property-header">
+            <div class="property-header-content">
+                <div class="property-image">
+                    🏠
+                </div>
+                <div class="property-info">
+                    <h1 class="property-title">10 Leith Walk, Edinburgh, EH6 5AB</h1>
+                    <div class="property-meta">
+                        <div class="meta-item">
+                            <span class="badge badge-blue">Short-Term Let</span>
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            🛏️ 3 Bedrooms
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            🚿 2 Bathrooms
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            <span class="badge badge-warning">🔄 Airbnb Synced</span>
+                        </div>
+                    </div>
+                    <div class="property-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Monthly Revenue</div>
+                            <div class="stat-value">£2,100</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Commission (20%)</div>
+                            <div class="stat-value" style="color: #dc2626;">-£420</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Your Net Income</div>
+                            <div class="stat-value" style="color: #059669;">£1,680</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-list" role="tablist" aria-label="Property sections">
+                <button class="tab-button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1" data-tab="overview">Overview</button>
+                <button class="tab-button active" role="tab" id="tab-revenue" aria-controls="panel-revenue" aria-selected="true" tabindex="0" data-tab="revenue">Revenue & Financials</button>
+                <button class="tab-button" role="tab" id="tab-compliance" aria-controls="panel-compliance" aria-selected="false" tabindex="-1" data-tab="compliance">Compliance</button>
+                <button class="tab-button" role="tab" id="tab-tenancy" aria-controls="panel-tenancy" aria-selected="false" tabindex="-1" data-tab="tenancy">Tenancy</button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" data-tab-panel="overview" hidden>
+                    <div class="revenue-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Airbnb Sync</span>
+                                <div class="card-icon icon-blue">🔄</div>
+                            </div>
+                            <div class="card-value">3m</div>
+                            <div class="card-footer">Last successful sync</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Next Check-out</span>
+                                <div class="card-icon icon-green">🧳</div>
+                            </div>
+                            <div class="card-value">Jun 20</div>
+                            <div class="card-footer">2 nights remaining</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Compliance Score</span>
+                                <div class="card-icon icon-green">✅</div>
+                            </div>
+                            <div class="card-value">83%</div>
+                            <div class="card-footer">2 items expiring soon</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">This Month Net</span>
+                                <div class="card-icon icon-blue">📈</div>
+                            </div>
+                            <div class="card-value">£1,680</div>
+                            <div class="card-footer">After commission</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Upcoming Bookings</h3>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Guest</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Source</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Emily R.</td>
+                                    <td>Jun 21, 2024</td>
+                                    <td>Jun 24, 2024</td>
+                                    <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                    <td><span class="badge badge-success">Confirmed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>James T.</td>
+                                    <td>Jun 25, 2024</td>
+                                    <td>Jun 27, 2024</td>
+                                    <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Owner Stay</td>
+                                    <td>Jun 28, 2024</td>
+                                    <td>Jun 30, 2024</td>
+                                    <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                    <td><span class="badge badge-neutral">Blocked</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-panel active" role="tabpanel" id="panel-revenue" aria-labelledby="tab-revenue" data-tab-panel="revenue">
+                    <!-- Download Statement Section with Filters -->
+                <div class="download-section">
+                    <div class="download-header">
+                        <div class="download-title">
+                            📊 Download Financial Statement
+                        </div>
+                    </div>
+
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label class="filter-label">Select Period</label>
+                            <div class="filter-buttons">
+                                <button class="filter-button" onclick="setFilter('week')">This Week</button>
+                                <button class="filter-button active" onclick="setFilter('month')">This Month</button>
+                                <button class="filter-button" onclick="setFilter('custom')">Custom Range</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group" id="customDateInputs" style="display: none;">
+                            <label class="filter-label">Custom Date Range</label>
+                            <div class="custom-date-inputs">
+                                <input type="date" class="date-input" placeholder="Start Date" id="startDate">
+                                <span style="opacity: 0.7;">to</span>
+                                <input type="date" class="date-input" placeholder="End Date" id="endDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-actions">
+                        <button class="btn btn-primary" onclick="downloadPDF()">
+                            📄 Download PDF Statement
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadCSV()">
+                            📊 Export CSV Data
+                        </button>
+                        <button class="btn btn-secondary" onclick="emailStatement()">
+                            ✉️ Email Statement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Revenue Summary Cards -->
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Revenue</span>
+                            <div class="card-icon icon-green">💰</div>
+                        </div>
+                        <div class="card-value">£2,100</div>
+                        <div class="card-footer">This month</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Expenses</span>
+                            <div class="card-icon icon-red">💸</div>
+                        </div>
+                        <div class="card-value">£420</div>
+                        <div class="card-footer">Commission & fees</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Net Income</span>
+                            <div class="card-icon icon-blue">📈</div>
+                        </div>
+                        <div class="card-value">£1,680</div>
+                        <div class="card-footer">After all deductions</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Occupancy Rate</span>
+                            <div class="card-icon icon-green">📊</div>
+                        </div>
+                        <div class="card-value">85%</div>
+                        <div class="card-footer">21 nights booked</div>
+                    </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue History (Last 6 Months)</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #3b82f6;"></span>
+                                <span>Revenue</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #ef4444;"></span>
+                                <span>Expenses</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #10b981;"></span>
+                                <span>Net</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart">
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 120px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 30px;"></div>
+                                <div class="chart-bar bar-net" style="height: 90px;"></div>
+                            </div>
+                            <div class="chart-label">Jan</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 140px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 35px;"></div>
+                                <div class="chart-bar bar-net" style="height: 105px;"></div>
+                            </div>
+                            <div class="chart-label">Feb</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 160px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 40px;"></div>
+                                <div class="chart-bar bar-net" style="height: 120px;"></div>
+                            </div>
+                            <div class="chart-label">Mar</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 180px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 45px;"></div>
+                                <div class="chart-bar bar-net" style="height: 135px;"></div>
+                            </div>
+                            <div class="chart-label">Apr</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 200px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 50px;"></div>
+                                <div class="chart-bar bar-net" style="height: 150px;"></div>
+                            </div>
+                            <div class="chart-label">May</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 210px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 52px;"></div>
+                                <div class="chart-bar bar-net" style="height: 158px;"></div>
+                            </div>
+                            <div class="chart-label">Jun</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Breakdown Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Revenue Breakdown</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                                <th>Amount</th>
+                                <th>Commission</th>
+                                <th>Net</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 25, 2024</td>
+                                <td>Booking Revenue (5 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£600</td>
+                                <td class="amount-negative">-£120</td>
+                                <td class="amount-positive">£480</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 20, 2024</td>
+                                <td>Booking Revenue (4 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£500</td>
+                                <td class="amount-negative">-£100</td>
+                                <td class="amount-positive">£400</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 15, 2024</td>
+                                <td>Booking Revenue (3 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£400</td>
+                                <td class="amount-negative">-£80</td>
+                                <td class="amount-positive">£320</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 10, 2024</td>
+                                <td>Cleaning Service</td>
+                                <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                <td class="amount-positive">£300</td>
+                                <td class="amount-negative">-£60</td>
+                                <td class="amount-positive">£240</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 05, 2024</td>
+                                <td>Booking Revenue (2 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£300</td>
+                                <td class="amount-negative">-£60</td>
+                                <td class="amount-positive">£240</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 01, 2024</td>
+                                <td>Monthly Rent Payment</td>
+                                <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                <td class="amount-positive">£0</td>
+                                <td class="amount-negative">£0</td>
+                                <td class="amount-positive">£0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-compliance" aria-labelledby="tab-compliance" data-tab-panel="compliance" hidden>
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Compliance Score</span>
+                            <div class="card-icon icon-green">✅</div>
+                        </div>
+                        <div class="card-value">83%</div>
+                        <div class="card-footer">10/12 items valid</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Expiring Soon</span>
+                            <div class="card-icon icon-red">⚠️</div>
+                        </div>
+                        <div class="card-value">2</div>
+                        <div class="card-footer">Within 30 days</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Overdue</span>
+                            <div class="card-icon icon-green">🟢</div>
+                        </div>
+                        <div class="card-value">0</div>
+                        <div class="card-footer">No overdue items</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Next Expiry</span>
+                            <div class="card-icon icon-blue">📅</div>
+                        </div>
+                        <div class="card-value">25d</div>
+                        <div class="card-footer">Gas Safety Certificate</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Compliance Checklist</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Status</th>
+                                <th>Expires</th>
+                                <th>Document</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Gas Safety Certificate</td>
+                                <td><span class="badge badge-warning">Expiring soon</span></td>
+                                <td>Jul 15, 2024</td>
+                                <td><span class="badge badge-success">Uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>EPC</td>
+                                <td><span class="badge badge-success">Valid</span></td>
+                                <td>Feb 10, 2034</td>
+                                <td><span class="badge badge-success">Uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>EICR</td>
+                                <td><span class="badge badge-success">Valid</span></td>
+                                <td>Jan 05, 2029</td>
+                                <td><span class="badge badge-success">Uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>Legionella Risk Assessment</td>
+                                <td><span class="badge badge-danger">Missing</span></td>
+                                <td>—</td>
+                                <td><span class="badge badge-neutral">Not uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">Upload</a></td>
+                            </tr>
+                            <tr>
+                                <td>Smoke &amp; CO Alarms</td>
+                                <td><span class="badge badge-success">Valid</span></td>
+                                <td>Dec 31, 2024</td>
+                                <td><span class="badge badge-neutral">Self-check</span></td>
+                                <td><a href="javascript:void(0)" class="action-link" onclick="showToast('Check Logged', 'Smoke alarm check logged successfully', 'success')">Log check</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-tenancy" aria-labelledby="tab-tenancy" data-tab-panel="tenancy" hidden>
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Tenancy Type</span>
+                            <div class="card-icon icon-blue">🏷️</div>
+                        </div>
+                        <div class="card-value">Short‑Term</div>
+                        <div class="card-footer">Managed via bookings</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Next Check-in</span>
+                            <div class="card-icon icon-green">📥</div>
+                        </div>
+                        <div class="card-value">Jun 21</div>
+                        <div class="card-footer">Emily R. (3 nights)</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Occupancy</span>
+                            <div class="card-icon icon-green">📊</div>
+                        </div>
+                        <div class="card-value">85%</div>
+                        <div class="card-footer">Last 30 days</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Active Issues</span>
+                            <div class="card-icon icon-red">🛠️</div>
+                        </div>
+                        <div class="card-value">1</div>
+                        <div class="card-footer">Maintenance in progress</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Upcoming Stays</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Nights</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Emily R.</td>
+                                <td>Jun 21, 2024</td>
+                                <td>Jun 24, 2024</td>
+                                <td>3</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td><span class="badge badge-success">Confirmed</span></td>
+                            </tr>
+                            <tr>
+                                <td>James T.</td>
+                                <td>Jun 25, 2024</td>
+                                <td>Jun 27, 2024</td>
+                                <td>2</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Owner Stay</td>
+                                <td>Jun 28, 2024</td>
+                                <td>Jun 30, 2024</td>
+                                <td>2</td>
+                                <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                <td><span class="badge badge-neutral">Blocked</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✓', error: '✕', info: 'ℹ' };
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type] || icons.info}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        // Tabs logic
+        (function initTabs() {
+            const tabButtons = Array.from(document.querySelectorAll('.tab-button[data-tab]'));
+            const tabPanels = Array.from(document.querySelectorAll('.tab-panel[data-tab-panel]'));
+
+            function activateTab(tabName, { moveFocus = false } = {}) {
+                tabButtons.forEach(btn => {
+                    const isActive = btn.dataset.tab === tabName;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    btn.setAttribute('tabindex', isActive ? '0' : '-1');
+                    if (isActive && moveFocus) btn.focus();
+                });
+
+                tabPanels.forEach(panel => {
+                    const isActive = panel.dataset.tabPanel === tabName;
+                    if (isActive) {
+                        panel.removeAttribute('hidden');
+                    } else {
+                        panel.setAttribute('hidden', '');
+                    }
+                    panel.classList.toggle('active', isActive);
+                });
+            }
+
+            function getActiveIndex() {
+                return tabButtons.findIndex(btn => btn.getAttribute('aria-selected') === 'true');
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+                btn.addEventListener('keydown', (e) => {
+                    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+                    if (!keys.includes(e.key)) return;
+
+                    e.preventDefault();
+                    const currentIndex = Math.max(0, getActiveIndex());
+                    let nextIndex = currentIndex;
+
+                    if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+                    if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabButtons.length;
+                    if (e.key === 'Home') nextIndex = 0;
+                    if (e.key === 'End') nextIndex = tabButtons.length - 1;
+
+                    activateTab(tabButtons[nextIndex].dataset.tab, { moveFocus: true });
+                });
+            });
+
+            const initiallyActive = tabButtons.find(btn => btn.classList.contains('active')) || tabButtons[0];
+            if (initiallyActive) activateTab(initiallyActive.dataset.tab);
+        })();
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const overlay = document.querySelector('.mobile-nav-overlay');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+
+            overlay.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+        }
+
+        // Filter selection logic
+        function setFilter(type) {
+            // Update button states
+            document.querySelectorAll('.filter-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide custom date inputs
+            const customInputs = document.getElementById('customDateInputs');
+            if (type === 'custom') {
+                customInputs.style.display = 'flex';
+            } else {
+                customInputs.style.display = 'none';
+            }
+        }
+
+        // Download PDF function
+        function downloadPDF() {
+            const activeFilter = document.querySelector('.filter-button.active').textContent;
+            let dateRange = '';
+
+            if (activeFilter.includes('Custom')) {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                if (startDate && endDate) {
+                    dateRange = `from ${startDate} to ${endDate}`;
+                } else {
+                    showToast('Missing Dates', 'Please select both start and end dates', 'error');
+                    return;
+                }
+            } else {
+                dateRange = activeFilter.toLowerCase();
+            }
+
+            showToast('Download Started', `Generating PDF statement for ${dateRange}...`, 'success');
+        }
+
+        // Download CSV function
+        function downloadCSV() {
+            const activeFilter = document.querySelector('.filter-button.active').textContent;
+            showToast('Export Started', `Exporting CSV data for ${activeFilter.toLowerCase()}...`, 'info');
+        }
+
+        // Email statement function
+        function emailStatement() {
+            const activeFilter = document.querySelector('.filter-button.active').textContent;
+            showToast('Email Sent', `Statement will be sent to your registered email address.`, 'success');
+        }
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+    </script>
+</main>
+</body>
+</html>

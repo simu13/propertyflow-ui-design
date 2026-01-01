@@ -1,0 +1,3930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Detail - PropertyFlow Technologies Ltd</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 0;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .breadcrumbs a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumbs-separator {
+            color: #9ca3af;
+        }
+
+        .breadcrumbs-current {
+            color: #111827;
+            font-weight: 500;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+        }
+
+        .mobile-nav-overlay.open { display: block; }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            padding: 1.5rem;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.open { right: 0; }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Property Header */
+        .property-header {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+        }
+
+        .property-header-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .property-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .property-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .property-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .meta-divider {
+            color: #d1d5db;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .badge-neutral {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .property-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        /* Tabs */
+        .tabs {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+            overflow: visible;
+        }
+
+        .tab-list {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 1rem;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: #6b7280;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .tab-button:hover {
+            color: #111827;
+        }
+
+        .tab-button.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .tab-content {
+            padding: 2rem;
+            overflow: visible;
+        }
+
+        .tab-button:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            border-radius: 10px;
+        }
+
+        .tab-panel[hidden] {
+            display: none;
+        }
+
+        .tab-panel {
+            overflow: visible;
+        }
+
+        .tab-panel:not([hidden]) {
+            display: block;
+        }
+
+        /* Download Statement Section */
+        .download-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .download-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .download-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.25rem;
+            border-radius: 8px;
+        }
+
+        .filter-button {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .filter-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-button.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .custom-date-inputs {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .date-input {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .date-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .date-input:focus {
+            outline: none;
+            border-color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .download-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Revenue Cards */
+        .revenue-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .icon-green {
+            background: #dcfce7;
+        }
+
+        .icon-red {
+            background: #fee2e2;
+        }
+
+        .icon-blue {
+            background: #dbeafe;
+        }
+
+        .card-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-footer {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Chart */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 2rem;
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .chart {
+            height: 300px;
+            background: linear-gradient(to top, #f9fafb 0%, transparent 100%);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 1rem;
+        }
+
+        .chart-bar-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+            height: 250px;
+        }
+
+        .chart-bar {
+            width: 24px;
+            border-radius: 4px 4px 0 0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .bar-revenue {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .bar-expense {
+            background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+        }
+
+        .bar-net {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
+        }
+
+        .chart-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        th {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #6b7280;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 1rem 1.5rem;
+            font-size: 0.95rem;
+            color: #111827;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .amount-positive {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .amount-negative {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .source-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .source-airbnb {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .source-manual {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .action-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .action-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 300px;
+            max-width: 400px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success { border-left: 4px solid #059669; }
+        .toast.error { border-left: 4px solid #dc2626; }
+        .toast.info { border-left: 4px solid #2563eb; }
+
+        .toast-icon { font-size: 1.25rem; }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; margin-bottom: 0.125rem; }
+        .toast-message { font-size: 0.875rem; color: #6b7280; }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .property-header-content {
+                grid-template-columns: 1fr;
+            }
+
+            .property-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .revenue-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .download-actions {
+                flex-direction: column;
+            }
+
+            .tab-list {
+                overflow-x: auto;
+            }
+
+            table {
+                font-size: 0.875rem;
+            }
+
+            th, td {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* User Dropdown */
+        .user-avatar-wrapper {
+            position: relative;
+        }
+
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e5e7eb;
+            min-width: 160px;
+            display: none;
+            z-index: 200;
+        }
+
+        .user-dropdown.open {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background: #f3f4f6;
+        }
+
+        .notification-icon {
+            text-decoration: none;
+        }
+
+        /* Manage Listings Tab Styles */
+        .listings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .listings-header-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .listings-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .listings-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .listings-subtitle {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Platform List Container */
+        .platform-list-container {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: visible;
+            margin-bottom: 1.5rem;
+            max-height: none;
+        }
+
+        .platform-list-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .platform-list-header h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .btn-add-platform {
+            padding: 0.5rem 1rem;
+            background: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-add-platform:hover {
+            background: #dbeafe;
+        }
+
+        /* Platform Row */
+        .platform-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 100px 80px 120px;
+            gap: 1rem;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.2s;
+        }
+
+        .platform-row:hover {
+            background: #f9fafb;
+        }
+
+        .platform-row:last-child {
+            border-bottom: none;
+        }
+
+        .platform-row.platform-disabled {
+            opacity: 0.7;
+        }
+
+        .platform-row.platform-disabled:hover {
+            opacity: 1;
+        }
+
+        /* Platform Info */
+        .platform-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .platform-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .platform-logo.airbnb { background: #ff5a5f; }
+        .platform-logo.booking { background: #003580; }
+        .platform-logo.vrbo { background: #3662a8; }
+        .platform-logo.expedia { background: #00355f; }
+        .platform-logo.direct { background: #059669; }
+        .platform-logo.google { background: #4285f4; }
+
+        .platform-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .platform-name {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .platform-url {
+            font-size: 0.8rem;
+            color: #2563eb;
+        }
+
+        .platform-url-muted {
+            color: #9ca3af;
+        }
+
+        /* Platform Stats */
+        .platform-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .platform-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .platform-stat .stat-number {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .platform-stat .stat-label {
+            font-size: 0.7rem;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        /* Platform Status */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-live {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-offline {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .status-syncing {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider-round {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #d1d5db;
+            transition: 0.3s;
+            border-radius: 28px;
+        }
+
+        .toggle-slider-round:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .toggle-switch input:checked + .toggle-slider-round {
+            background-color: #2563eb;
+        }
+
+        .toggle-switch input:checked + .toggle-slider-round:before {
+            transform: translateX(24px);
+        }
+
+        .toggle-switch input:focus + .toggle-slider-round {
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Platform Actions */
+        .platform-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-icon:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .btn-icon.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Bulk Actions */
+        .bulk-actions-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-bulk {
+            padding: 0.75rem 1.25rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-bulk:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        /* Sync Info Card */
+        .sync-info-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+        }
+
+        .sync-info-icon {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sync-info-content {
+            flex: 1;
+        }
+
+        .sync-info-content h4 {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 0.25rem;
+        }
+
+        .sync-info-content p {
+            font-size: 0.875rem;
+            color: #3b82f6;
+        }
+
+        .sync-info-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .sync-info-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive for Manage Listings */
+        @media (max-width: 1100px) {
+            .platform-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .platform-info {
+                order: 1;
+            }
+
+            .platform-stats {
+                order: 3;
+                justify-content: flex-start;
+            }
+
+            .platform-status {
+                order: 2;
+            }
+
+            .platform-toggle {
+                order: 4;
+            }
+
+            .platform-actions {
+                order: 5;
+                justify-content: flex-start;
+            }
+
+            .listings-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .listings-header-content {
+                flex-direction: column;
+            }
+
+            .bulk-actions-bar {
+                flex-wrap: wrap;
+            }
+
+            .sync-info-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Tab Badge */
+        .tab-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            background: #ef4444;
+            color: white;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        /* Unified Inbox Styles */
+        .inbox-container {
+            display: grid;
+            grid-template-columns: 320px 1fr 280px;
+            gap: 0;
+            height: 700px;
+            max-height: calc(100vh - 300px);
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+        }
+
+        /* Conversation List */
+        .conversation-list {
+            border-right: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            background: #f9fafb;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .conversation-list-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .conversation-list-header h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .conversation-filters {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-chip {
+            padding: 0.375rem 0.75rem;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover {
+            background: #e5e7eb;
+        }
+
+        .filter-chip.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .conversation-search {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+        }
+
+        .search-icon {
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        .conversation-search-input {
+            flex: 1;
+            border: none;
+            background: none;
+            font-size: 0.875rem;
+            color: #111827;
+            outline: none;
+        }
+
+        .conversation-search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .conversations {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .conversation-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .conversation-item:hover {
+            background: #f3f4f6;
+        }
+
+        .conversation-item.active {
+            background: #eff6ff;
+            border-left: 3px solid #2563eb;
+        }
+
+        .conversation-item.unread .conversation-name {
+            font-weight: 700;
+        }
+
+        .conversation-avatar {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .platform-indicator {
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .platform-indicator.airbnb { background: #ff5a5f; }
+        .platform-indicator.booking { background: #003580; }
+        .platform-indicator.vrbo { background: #3662a8; }
+        .platform-indicator.direct { background: #059669; }
+
+        .conversation-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .conversation-name {
+            font-weight: 600;
+            color: #111827;
+            font-size: 0.9rem;
+        }
+
+        .conversation-time {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .conversation-preview {
+            font-size: 0.8rem;
+            color: #6b7280;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            background: #2563eb;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .conversation-meta {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .booking-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: #f3f4f6;
+            color: #374151;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .guest-badge {
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .guest-badge.completed {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .guest-badge.inquiry {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .chat-avatar {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .chat-guest-name {
+            font-weight: 700;
+            color: #111827;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .platform-tag {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .platform-tag.airbnb { background: #ff5a5f; }
+        .platform-tag.booking { background: #003580; }
+        .platform-tag.vrbo { background: #3662a8; }
+        .platform-tag.direct { background: #059669; }
+
+        .chat-guest-meta {
+            font-size: 0.8rem;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-separator {
+            color: #d1d5db;
+        }
+
+        .status-upcoming {
+            color: #059669;
+            font-weight: 500;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-action-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .chat-action-btn:hover {
+            background: #f3f4f6;
+        }
+
+        /* Chat Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: #f9fafb;
+            min-height: 0;
+        }
+
+        .chat-date-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.5rem 0;
+        }
+
+        .chat-date-separator span {
+            background: #e5e7eb;
+            color: #6b7280;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+
+        .message {
+            display: flex;
+            gap: 0.75rem;
+            max-width: 70%;
+        }
+
+        .message.incoming {
+            align-self: flex-start;
+        }
+
+        .message.outgoing {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .message.outgoing .message-content {
+            align-items: flex-end;
+        }
+
+        .message-bubble {
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .message.incoming .message-bubble {
+            background: white;
+            color: #111827;
+            border: 1px solid #e5e7eb;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.outgoing .message-bubble {
+            background: #2563eb;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-bubble p {
+            margin: 0;
+        }
+
+        .message-bubble p + p {
+            margin-top: 0.5rem;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .message-status {
+            color: #2563eb;
+        }
+
+        /* Message Attachment */
+        .message-attachment {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .message.incoming .message-attachment {
+            background: #f3f4f6;
+        }
+
+        .attachment-icon {
+            font-size: 1.5rem;
+        }
+
+        .attachment-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .attachment-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .attachment-size {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .attachment-download {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 8px;
+            color: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #9ca3af;
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite ease-in-out;
+        }
+
+        .typing-dots span:nth-child(1) { animation-delay: 0s; }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-8px); }
+        }
+
+        /* Quick Replies */
+        .quick-replies {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            overflow-x: auto;
+            background: white;
+        }
+
+        .quick-replies-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+
+        .quick-reply-btn {
+            padding: 0.375rem 0.75rem;
+            background: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .quick-reply-btn:hover {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+        }
+
+        .chat-input-actions {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .input-action-btn {
+            width: 36px;
+            height: 36px;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .input-action-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .chat-input-wrapper {
+            flex: 1;
+        }
+
+        .chat-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: #2563eb;
+        }
+
+        .send-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .send-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .send-icon {
+            font-size: 1rem;
+        }
+
+        /* Guest Info Sidebar */
+        .guest-info-sidebar {
+            border-left: 1px solid #e5e7eb;
+            background: #f9fafb;
+            padding: 1.25rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .guest-profile-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+        }
+
+        .guest-profile-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 0.75rem;
+        }
+
+        .guest-profile-name {
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .guest-profile-location {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 0.75rem;
+        }
+
+        .guest-profile-badges {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .profile-badge {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            background: #f3f4f6;
+            color: #374151;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .profile-badge.verified {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .booking-summary-card,
+        .guest-notes-card,
+        .quick-actions-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .booking-summary-card h5,
+        .guest-notes-card h5,
+        .quick-actions-card h5 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .booking-detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .booking-detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .detail-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .detail-value.highlight {
+            color: #059669;
+        }
+
+        .notes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .notes-header h5 {
+            margin-bottom: 0;
+        }
+
+        .add-note-btn {
+            font-size: 0.75rem;
+            color: #2563eb;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .note-item {
+            padding: 0.75rem;
+            background: #fefce8;
+            border-radius: 8px;
+            border-left: 3px solid #facc15;
+        }
+
+        .note-item p {
+            font-size: 0.8rem;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .note-time {
+            font-size: 0.7rem;
+            color: #9ca3af;
+        }
+
+        .quick-action-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 0.75rem;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 0.5rem;
+        }
+
+        .quick-action-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .quick-action-btn:hover {
+            background: #f3f4f6;
+            border-color: #d1d5db;
+        }
+
+        .quick-action-btn.danger {
+            color: #dc2626;
+        }
+
+        .quick-action-btn.danger:hover {
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        /* Responsive for Inbox */
+        @media (max-width: 1200px) {
+            .inbox-container {
+                grid-template-columns: 280px 1fr;
+            }
+
+            .guest-info-sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .inbox-container {
+                grid-template-columns: 1fr;
+                height: auto;
+                max-height: none;
+            }
+
+            .conversation-list {
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                max-height: 300px;
+                height: 300px;
+            }
+
+            .chat-area {
+                height: 500px;
+            }
+
+            .chat-messages {
+                flex: 1;
+                min-height: 200px;
+            }
+
+            .message {
+                max-width: 85%;
+            }
+
+            .quick-replies {
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-left">
+            <div class="logo">PROPERTYFLOW</div>
+            <nav class="nav" role="navigation" aria-label="Main navigation">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="properties.html" class="nav-link active">Properties</a>
+                <a href="bookings.html" class="nav-link">Calendar</a>
+                <a href="landlords.html" class="nav-link">Landlords</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <a href="notifications.html" class="notification-icon" title="Notifications">
+                <span>🔔</span>
+                <div class="notification-badge"></div>
+            </a>
+            <div class="user-avatar-wrapper">
+                <div class="user-avatar" title="John Smith" onclick="toggleUserDropdown()">JS</div>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="settings.html" class="dropdown-item">⚙️ Settings</a>
+                    <a href="../loginDetails.html" class="dropdown-item">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span class="logo">PROPERTYFLOW</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html" class="active">Properties</a>
+            <a href="landlords.html">Landlords</a>
+            <a href="bookings.html">Calendar</a>
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container" id="main-content" role="main">
+        <!-- Breadcrumbs -->
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <span class="breadcrumbs-separator">/</span>
+            <a href="properties.html">Properties</a>
+            <span class="breadcrumbs-separator">/</span>
+            <span class="breadcrumbs-current">10 Leith Walk</span>
+        </nav>
+
+        <!-- Property Header -->
+        <div class="property-header">
+            <div class="property-header-content">
+                <div class="property-image">
+                    🏠
+                </div>
+                <div class="property-info">
+                    <h1 class="property-title">10 Leith Walk, Edinburgh, EH6 5AB</h1>
+                    <div class="property-meta">
+                        <div class="meta-item">
+                            <span class="badge badge-blue">Short-Term Let</span>
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            🛏️ 3 Bedrooms
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            🚿 2 Bathrooms
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            <span class="badge badge-success">Active</span>
+                        </div>
+                        <span class="meta-divider">|</span>
+                        <div class="meta-item">
+                            <span class="badge badge-warning">🔄 Airbnb Synced</span>
+                        </div>
+                    </div>
+                    <div class="property-stats">
+                        <div class="stat-item">
+                            <div class="stat-label">Monthly Revenue</div>
+                            <div class="stat-value">£2,100</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Commission (20%)</div>
+                            <div class="stat-value" style="color: #dc2626;">-£420</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Your Net Income</div>
+                            <div class="stat-value" style="color: #059669;">£1,680</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-list" role="tablist" aria-label="Property sections">
+                <button class="tab-button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="false" tabindex="-1" data-tab="overview">Overview</button>
+                <button class="tab-button active" role="tab" id="tab-revenue" aria-controls="panel-revenue" aria-selected="true" tabindex="0" data-tab="revenue">Revenue & Financials</button>
+                <button class="tab-button" role="tab" id="tab-compliance" aria-controls="panel-compliance" aria-selected="false" tabindex="-1" data-tab="compliance">Compliance</button>
+                <button class="tab-button" role="tab" id="tab-tenancy" aria-controls="panel-tenancy" aria-selected="false" tabindex="-1" data-tab="tenancy">Tenancy</button>
+                <button class="tab-button" role="tab" id="tab-listings" aria-controls="panel-listings" aria-selected="false" tabindex="-1" data-tab="listings">Manage Listings</button>
+                <button class="tab-button" role="tab" id="tab-inbox" aria-controls="panel-inbox" aria-selected="false" tabindex="-1" data-tab="inbox">
+                    Inbox
+                    <span class="tab-badge">4</span>
+                </button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" data-tab-panel="overview" hidden>
+                    <div class="revenue-cards">
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Airbnb Sync</span>
+                                <div class="card-icon icon-blue">🔄</div>
+                            </div>
+                            <div class="card-value">3m</div>
+                            <div class="card-footer">Last successful sync</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Next Check-out</span>
+                                <div class="card-icon icon-green">🧳</div>
+                            </div>
+                            <div class="card-value">Jun 20</div>
+                            <div class="card-footer">2 nights remaining</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">Compliance Score</span>
+                                <div class="card-icon icon-green">✅</div>
+                            </div>
+                            <div class="card-value">83%</div>
+                            <div class="card-footer">2 items expiring soon</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">This Month Net</span>
+                                <div class="card-icon icon-blue">📈</div>
+                            </div>
+                            <div class="card-value">£1,680</div>
+                            <div class="card-footer">After commission</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Upcoming Bookings</h3>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Guest</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Source</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Emily R.</td>
+                                    <td>Jun 21, 2024</td>
+                                    <td>Jun 24, 2024</td>
+                                    <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                    <td><span class="badge badge-success">Confirmed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>James T.</td>
+                                    <td>Jun 25, 2024</td>
+                                    <td>Jun 27, 2024</td>
+                                    <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Owner Stay</td>
+                                    <td>Jun 28, 2024</td>
+                                    <td>Jun 30, 2024</td>
+                                    <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                    <td><span class="badge badge-neutral">Blocked</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="tab-panel active" role="tabpanel" id="panel-revenue" aria-labelledby="tab-revenue" data-tab-panel="revenue">
+                    <!-- Download Statement Section with Filters -->
+                <div class="download-section">
+                    <div class="download-header">
+                        <div class="download-title">
+                            📊 Download Financial Statement
+                        </div>
+                    </div>
+
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label class="filter-label">Select Period</label>
+                            <div class="filter-buttons">
+                                <button class="filter-button" onclick="setFilter('week')">This Week</button>
+                                <button class="filter-button active" onclick="setFilter('month')">This Month</button>
+                                <button class="filter-button" onclick="setFilter('custom')">Custom Range</button>
+                            </div>
+                        </div>
+
+                        <div class="filter-group" id="customDateInputs" style="display: none;">
+                            <label class="filter-label">Custom Date Range</label>
+                            <div class="custom-date-inputs">
+                                <input type="date" class="date-input" placeholder="Start Date" id="startDate">
+                                <span style="opacity: 0.7;">to</span>
+                                <input type="date" class="date-input" placeholder="End Date" id="endDate">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="download-actions">
+                        <button class="btn btn-primary" onclick="downloadPDF()">
+                            📄 Download PDF Statement
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadCSV()">
+                            📊 Export CSV Data
+                        </button>
+                        <button class="btn btn-secondary" onclick="emailStatement()">
+                            ✉️ Email Statement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Revenue Summary Cards -->
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Revenue</span>
+                            <div class="card-icon icon-green">💰</div>
+                        </div>
+                        <div class="card-value">£2,100</div>
+                        <div class="card-footer">This month</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Expenses</span>
+                            <div class="card-icon icon-red">💸</div>
+                        </div>
+                        <div class="card-value">£420</div>
+                        <div class="card-footer">Commission & fees</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Net Income</span>
+                            <div class="card-icon icon-blue">📈</div>
+                        </div>
+                        <div class="card-value">£1,680</div>
+                        <div class="card-footer">After all deductions</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Occupancy Rate</span>
+                            <div class="card-icon icon-green">📊</div>
+                        </div>
+                        <div class="card-value">85%</div>
+                        <div class="card-footer">21 nights booked</div>
+                    </div>
+                </div>
+
+                <!-- Revenue Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Revenue History (Last 6 Months)</h3>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #3b82f6;"></span>
+                                <span>Revenue</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #ef4444;"></span>
+                                <span>Expenses</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot" style="background: #10b981;"></span>
+                                <span>Net</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart">
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 120px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 30px;"></div>
+                                <div class="chart-bar bar-net" style="height: 90px;"></div>
+                            </div>
+                            <div class="chart-label">Jan</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 140px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 35px;"></div>
+                                <div class="chart-bar bar-net" style="height: 105px;"></div>
+                            </div>
+                            <div class="chart-label">Feb</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 160px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 40px;"></div>
+                                <div class="chart-bar bar-net" style="height: 120px;"></div>
+                            </div>
+                            <div class="chart-label">Mar</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 180px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 45px;"></div>
+                                <div class="chart-bar bar-net" style="height: 135px;"></div>
+                            </div>
+                            <div class="chart-label">Apr</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 200px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 50px;"></div>
+                                <div class="chart-bar bar-net" style="height: 150px;"></div>
+                            </div>
+                            <div class="chart-label">May</div>
+                        </div>
+                        <div class="chart-bar-group">
+                            <div class="chart-bars">
+                                <div class="chart-bar bar-revenue" style="height: 210px;"></div>
+                                <div class="chart-bar bar-expense" style="height: 52px;"></div>
+                                <div class="chart-bar bar-net" style="height: 158px;"></div>
+                            </div>
+                            <div class="chart-label">Jun</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Breakdown Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Revenue Breakdown</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Source</th>
+                                <th>Amount</th>
+                                <th>Commission</th>
+                                <th>Net</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 25, 2024</td>
+                                <td>Booking Revenue (5 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£600</td>
+                                <td class="amount-negative">-£120</td>
+                                <td class="amount-positive">£480</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 20, 2024</td>
+                                <td>Booking Revenue (4 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£500</td>
+                                <td class="amount-negative">-£100</td>
+                                <td class="amount-positive">£400</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 15, 2024</td>
+                                <td>Booking Revenue (3 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£400</td>
+                                <td class="amount-negative">-£80</td>
+                                <td class="amount-positive">£320</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 10, 2024</td>
+                                <td>Cleaning Service</td>
+                                <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                <td class="amount-positive">£300</td>
+                                <td class="amount-negative">-£60</td>
+                                <td class="amount-positive">£240</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 05, 2024</td>
+                                <td>Booking Revenue (2 nights)</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td class="amount-positive">£300</td>
+                                <td class="amount-negative">-£60</td>
+                                <td class="amount-positive">£240</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 01, 2024</td>
+                                <td>Monthly Rent Payment</td>
+                                <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                <td class="amount-positive">£0</td>
+                                <td class="amount-negative">£0</td>
+                                <td class="amount-positive">£0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-panel" role="tabpanel" id="panel-compliance" aria-labelledby="tab-compliance" data-tab-panel="compliance" hidden>
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Compliance Score</span>
+                            <div class="card-icon icon-green">✅</div>
+                        </div>
+                        <div class="card-value">83%</div>
+                        <div class="card-footer">10/12 items valid</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Expiring Soon</span>
+                            <div class="card-icon icon-red">⚠️</div>
+                        </div>
+                        <div class="card-value">2</div>
+                        <div class="card-footer">Within 30 days</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Overdue</span>
+                            <div class="card-icon icon-green">🟢</div>
+                        </div>
+                        <div class="card-value">0</div>
+                        <div class="card-footer">No overdue items</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Next Expiry</span>
+                            <div class="card-icon icon-blue">📅</div>
+                        </div>
+                        <div class="card-value">25d</div>
+                        <div class="card-footer">Gas Safety Certificate</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Compliance Checklist</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Status</th>
+                                <th>Expires</th>
+                                <th>Document</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Gas Safety Certificate</td>
+                                <td><span class="badge badge-warning">Expiring soon</span></td>
+                                <td>Jul 15, 2024</td>
+                                <td><span class="badge badge-success">Uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>EPC</td>
+                                <td><span class="badge badge-success">Valid</span></td>
+                                <td>Feb 10, 2034</td>
+                                <td><span class="badge badge-success">Uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>EICR</td>
+                                <td><span class="badge badge-success">Valid</span></td>
+                                <td>Jan 05, 2029</td>
+                                <td><span class="badge badge-success">Uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">View</a></td>
+                            </tr>
+                            <tr>
+                                <td>Legionella Risk Assessment</td>
+                                <td><span class="badge badge-danger">Missing</span></td>
+                                <td>—</td>
+                                <td><span class="badge badge-neutral">Not uploaded</span></td>
+                                <td><a href="documents.html" class="action-link">Upload</a></td>
+                            </tr>
+                            <tr>
+                                <td>Smoke &amp; CO Alarms</td>
+                                <td><span class="badge badge-success">Valid</span></td>
+                                <td>Dec 31, 2024</td>
+                                <td><span class="badge badge-neutral">Self-check</span></td>
+                                <td><a href="javascript:void(0)" class="action-link" onclick="showToast('Check Logged', 'Smoke alarm check logged successfully', 'success')">Log check</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="panel-tenancy" aria-labelledby="tab-tenancy" data-tab-panel="tenancy" hidden>
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Tenancy Type</span>
+                            <div class="card-icon icon-blue">🏷️</div>
+                        </div>
+                        <div class="card-value">Short‑Term</div>
+                        <div class="card-footer">Managed via bookings</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Next Check-in</span>
+                            <div class="card-icon icon-green">📥</div>
+                        </div>
+                        <div class="card-value">Jun 21</div>
+                        <div class="card-footer">Emily R. (3 nights)</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Occupancy</span>
+                            <div class="card-icon icon-green">📊</div>
+                        </div>
+                        <div class="card-value">85%</div>
+                        <div class="card-footer">Last 30 days</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Active Issues</span>
+                            <div class="card-icon icon-red">🛠️</div>
+                        </div>
+                        <div class="card-value">1</div>
+                        <div class="card-footer">Maintenance in progress</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 class="table-title">Upcoming Stays</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Nights</th>
+                                <th>Source</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Emily R.</td>
+                                <td>Jun 21, 2024</td>
+                                <td>Jun 24, 2024</td>
+                                <td>3</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td><span class="badge badge-success">Confirmed</span></td>
+                            </tr>
+                            <tr>
+                                <td>James T.</td>
+                                <td>Jun 25, 2024</td>
+                                <td>Jun 27, 2024</td>
+                                <td>2</td>
+                                <td><span class="source-badge source-airbnb">🔄 Airbnb</span></td>
+                                <td><span class="badge badge-warning">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Owner Stay</td>
+                                <td>Jun 28, 2024</td>
+                                <td>Jun 30, 2024</td>
+                                <td>2</td>
+                                <td><span class="source-badge source-manual">✏️ Manual</span></td>
+                                <td><span class="badge badge-neutral">Blocked</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Manage Listings Panel - Admin Only -->
+            <div class="tab-panel" role="tabpanel" id="panel-listings" aria-labelledby="tab-listings" data-tab-panel="listings" hidden>
+                <!-- Listings Header -->
+                <div class="listings-header">
+                    <div class="listings-header-content">
+                        <div class="listings-icon">🌐</div>
+                        <div>
+                            <h3 class="listings-title">Publish to Booking Platforms</h3>
+                            <p class="listings-subtitle">Control where this property is listed. Toggle platforms on/off to manage visibility.</p>
+                        </div>
+                    </div>
+                    <div class="sync-status">
+                        <span class="sync-dot"></span>
+                        <span>Last synced: 5 mins ago</span>
+                    </div>
+                </div>
+
+                <!-- Platform Summary Cards -->
+                <div class="revenue-cards">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Active Platforms</span>
+                            <div class="card-icon icon-green">📡</div>
+                        </div>
+                        <div class="card-value">3</div>
+                        <div class="card-footer">of 6 platforms</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Total Reach</span>
+                            <div class="card-icon icon-blue">👁️</div>
+                        </div>
+                        <div class="card-value">2.5M+</div>
+                        <div class="card-footer">Monthly visitors</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Bookings Source</span>
+                            <div class="card-icon" style="background: #fee2e2;">🏠</div>
+                        </div>
+                        <div class="card-value">68%</div>
+                        <div class="card-footer">From Airbnb</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Sync Status</span>
+                            <div class="card-icon icon-green">✅</div>
+                        </div>
+                        <div class="card-value">Healthy</div>
+                        <div class="card-footer">All platforms synced</div>
+                    </div>
+                </div>
+
+                <!-- Platform List -->
+                <div class="platform-list-container">
+                    <div class="platform-list-header">
+                        <h3>Connected Platforms</h3>
+                        <button class="btn-add-platform" onclick="showToast('Coming Soon', 'Add new platform integration coming soon', 'info')">
+                            + Add Platform
+                        </button>
+                    </div>
+
+                    <!-- Airbnb -->
+                    <div class="platform-row">
+                        <div class="platform-info">
+                            <div class="platform-logo airbnb">
+                                <span>A</span>
+                            </div>
+                            <div class="platform-details">
+                                <div class="platform-name">Airbnb</div>
+                                <div class="platform-url">airbnb.com/rooms/12345678</div>
+                            </div>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">
+                                <span class="stat-number">156</span>
+                                <span class="stat-label">Reviews</span>
+                            </div>
+                            <div class="platform-stat">
+                                <span class="stat-number">4.8</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                        <div class="platform-status">
+                            <span class="status-badge status-live">Live</span>
+                        </div>
+                        <div class="platform-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked onchange="togglePlatform('airbnb', this.checked)">
+                                <span class="toggle-slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="platform-actions">
+                            <button class="btn-icon" title="View listing" onclick="showToast('Opening Airbnb', 'Redirecting to Airbnb listing...', 'info')">🔗</button>
+                            <button class="btn-icon" title="Sync now" onclick="syncPlatform('airbnb')">🔄</button>
+                            <button class="btn-icon" title="Settings" onclick="showToast('Platform Settings', 'Airbnb settings panel', 'info')">⚙️</button>
+                        </div>
+                    </div>
+
+                    <!-- Booking.com -->
+                    <div class="platform-row">
+                        <div class="platform-info">
+                            <div class="platform-logo booking">
+                                <span>B</span>
+                            </div>
+                            <div class="platform-details">
+                                <div class="platform-name">Booking.com</div>
+                                <div class="platform-url">booking.com/hotel/uk/leith-walk</div>
+                            </div>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">
+                                <span class="stat-number">89</span>
+                                <span class="stat-label">Reviews</span>
+                            </div>
+                            <div class="platform-stat">
+                                <span class="stat-number">9.1</span>
+                                <span class="stat-label">Score</span>
+                            </div>
+                        </div>
+                        <div class="platform-status">
+                            <span class="status-badge status-live">Live</span>
+                        </div>
+                        <div class="platform-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked onchange="togglePlatform('booking', this.checked)">
+                                <span class="toggle-slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="platform-actions">
+                            <button class="btn-icon" title="View listing" onclick="showToast('Opening Booking.com', 'Redirecting to Booking.com listing...', 'info')">🔗</button>
+                            <button class="btn-icon" title="Sync now" onclick="syncPlatform('booking')">🔄</button>
+                            <button class="btn-icon" title="Settings" onclick="showToast('Platform Settings', 'Booking.com settings panel', 'info')">⚙️</button>
+                        </div>
+                    </div>
+
+                    <!-- VRBO -->
+                    <div class="platform-row">
+                        <div class="platform-info">
+                            <div class="platform-logo vrbo">
+                                <span>V</span>
+                            </div>
+                            <div class="platform-details">
+                                <div class="platform-name">VRBO / HomeAway</div>
+                                <div class="platform-url">vrbo.com/1234567</div>
+                            </div>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">
+                                <span class="stat-number">42</span>
+                                <span class="stat-label">Reviews</span>
+                            </div>
+                            <div class="platform-stat">
+                                <span class="stat-number">4.6</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                        <div class="platform-status">
+                            <span class="status-badge status-live">Live</span>
+                        </div>
+                        <div class="platform-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked onchange="togglePlatform('vrbo', this.checked)">
+                                <span class="toggle-slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="platform-actions">
+                            <button class="btn-icon" title="View listing" onclick="showToast('Opening VRBO', 'Redirecting to VRBO listing...', 'info')">🔗</button>
+                            <button class="btn-icon" title="Sync now" onclick="syncPlatform('vrbo')">🔄</button>
+                            <button class="btn-icon" title="Settings" onclick="showToast('Platform Settings', 'VRBO settings panel', 'info')">⚙️</button>
+                        </div>
+                    </div>
+
+                    <!-- Expedia -->
+                    <div class="platform-row platform-disabled">
+                        <div class="platform-info">
+                            <div class="platform-logo expedia">
+                                <span>E</span>
+                            </div>
+                            <div class="platform-details">
+                                <div class="platform-name">Expedia</div>
+                                <div class="platform-url platform-url-muted">Not connected</div>
+                            </div>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">
+                                <span class="stat-number">—</span>
+                                <span class="stat-label">Reviews</span>
+                            </div>
+                            <div class="platform-stat">
+                                <span class="stat-number">—</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                        <div class="platform-status">
+                            <span class="status-badge status-offline">Offline</span>
+                        </div>
+                        <div class="platform-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" onchange="togglePlatform('expedia', this.checked)">
+                                <span class="toggle-slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="platform-actions">
+                            <button class="btn-icon" title="Connect" onclick="showToast('Connect Expedia', 'Enter your Expedia property ID to connect', 'info')">🔗</button>
+                            <button class="btn-icon disabled" title="Sync now" disabled>🔄</button>
+                            <button class="btn-icon" title="Settings" onclick="showToast('Platform Settings', 'Configure Expedia integration', 'info')">⚙️</button>
+                        </div>
+                    </div>
+
+                    <!-- Direct Booking (Website) -->
+                    <div class="platform-row platform-disabled">
+                        <div class="platform-info">
+                            <div class="platform-logo direct">
+                                <span>D</span>
+                            </div>
+                            <div class="platform-details">
+                                <div class="platform-name">Direct Booking</div>
+                                <div class="platform-url platform-url-muted">propertyflow.com/p/10-leith-walk</div>
+                            </div>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">
+                                <span class="stat-number">12</span>
+                                <span class="stat-label">Bookings</span>
+                            </div>
+                            <div class="platform-stat">
+                                <span class="stat-number">0%</span>
+                                <span class="stat-label">Commission</span>
+                            </div>
+                        </div>
+                        <div class="platform-status">
+                            <span class="status-badge status-offline">Offline</span>
+                        </div>
+                        <div class="platform-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" onchange="togglePlatform('direct', this.checked)">
+                                <span class="toggle-slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="platform-actions">
+                            <button class="btn-icon" title="View page" onclick="showToast('Direct Booking Page', 'Opening your direct booking page...', 'info')">🔗</button>
+                            <button class="btn-icon" title="Share link" onclick="copyDirectLink()">📋</button>
+                            <button class="btn-icon" title="Settings" onclick="showToast('Page Settings', 'Configure direct booking page', 'info')">⚙️</button>
+                        </div>
+                    </div>
+
+                    <!-- Google Vacation Rentals -->
+                    <div class="platform-row platform-disabled">
+                        <div class="platform-info">
+                            <div class="platform-logo google">
+                                <span>G</span>
+                            </div>
+                            <div class="platform-details">
+                                <div class="platform-name">Google Vacation Rentals</div>
+                                <div class="platform-url platform-url-muted">Not connected</div>
+                            </div>
+                        </div>
+                        <div class="platform-stats">
+                            <div class="platform-stat">
+                                <span class="stat-number">—</span>
+                                <span class="stat-label">Reviews</span>
+                            </div>
+                            <div class="platform-stat">
+                                <span class="stat-number">—</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                        <div class="platform-status">
+                            <span class="status-badge status-offline">Offline</span>
+                        </div>
+                        <div class="platform-toggle">
+                            <label class="toggle-switch">
+                                <input type="checkbox" onchange="togglePlatform('google', this.checked)">
+                                <span class="toggle-slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="platform-actions">
+                            <button class="btn-icon" title="Connect" onclick="showToast('Connect Google', 'Link with Google Business Profile', 'info')">🔗</button>
+                            <button class="btn-icon disabled" title="Sync now" disabled>🔄</button>
+                            <button class="btn-icon" title="Settings" onclick="showToast('Platform Settings', 'Configure Google integration', 'info')">⚙️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bulk Actions -->
+                <div class="bulk-actions-bar">
+                    <button class="btn-bulk" onclick="enableAllPlatforms()">
+                        ✅ Enable All
+                    </button>
+                    <button class="btn-bulk" onclick="disableAllPlatforms()">
+                        ⛔ Disable All
+                    </button>
+                    <button class="btn-bulk" onclick="syncAllPlatforms()">
+                        🔄 Sync All Platforms
+                    </button>
+                </div>
+
+                <!-- Calendar Sync Info -->
+                <div class="sync-info-card">
+                    <div class="sync-info-icon">📅</div>
+                    <div class="sync-info-content">
+                        <h4>Calendar Synchronization</h4>
+                        <p>All enabled platforms automatically sync availability in real-time. Double bookings are prevented through our central calendar system.</p>
+                    </div>
+                    <a href="#" class="sync-info-link" onclick="showToast('Calendar Settings', 'Opening calendar sync settings...', 'info'); return false;">Configure Sync Settings →</a>
+                </div>
+            </div>
+
+            <!-- Unified Inbox Panel - Admin Only -->
+            <div class="tab-panel" role="tabpanel" id="panel-inbox" aria-labelledby="tab-inbox" data-tab-panel="inbox" hidden>
+                <div class="inbox-container">
+                    <!-- Conversation List Sidebar -->
+                    <div class="conversation-list">
+                        <div class="conversation-list-header">
+                            <h3>Messages</h3>
+                            <div class="conversation-filters">
+                                <button class="filter-chip active" onclick="filterConversations('all', this)">All</button>
+                                <button class="filter-chip" onclick="filterConversations('unread', this)">Unread (4)</button>
+                                <button class="filter-chip" onclick="filterConversations('archived', this)">Archived</button>
+                            </div>
+                        </div>
+
+                        <div class="conversation-search">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" placeholder="Search conversations..." class="conversation-search-input">
+                        </div>
+
+                        <div class="conversations">
+                            <!-- Active/Selected Conversation -->
+                            <div class="conversation-item active" onclick="selectConversation(this, 'emily')">
+                                <div class="conversation-avatar">
+                                    <span>ER</span>
+                                    <span class="platform-indicator airbnb" title="Airbnb">A</span>
+                                </div>
+                                <div class="conversation-content">
+                                    <div class="conversation-header">
+                                        <span class="conversation-name">Emily Rodriguez</span>
+                                        <span class="conversation-time">2m ago</span>
+                                    </div>
+                                    <div class="conversation-preview">
+                                        <span class="unread-dot"></span>
+                                        Thanks for the check-in instructions! One quick question...
+                                    </div>
+                                    <div class="conversation-meta">
+                                        <span class="booking-badge">Jun 21-24</span>
+                                        <span class="guest-badge">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Unread Conversation -->
+                            <div class="conversation-item unread" onclick="selectConversation(this, 'james')">
+                                <div class="conversation-avatar">
+                                    <span>JT</span>
+                                    <span class="platform-indicator airbnb" title="Airbnb">A</span>
+                                </div>
+                                <div class="conversation-content">
+                                    <div class="conversation-header">
+                                        <span class="conversation-name">James Thompson</span>
+                                        <span class="conversation-time">1h ago</span>
+                                    </div>
+                                    <div class="conversation-preview">
+                                        <span class="unread-dot"></span>
+                                        Is early check-in possible? Our flight arrives at 11am
+                                    </div>
+                                    <div class="conversation-meta">
+                                        <span class="booking-badge">Jun 25-27</span>
+                                        <span class="guest-badge">Upcoming</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Booking.com Conversation -->
+                            <div class="conversation-item unread" onclick="selectConversation(this, 'marie')">
+                                <div class="conversation-avatar">
+                                    <span>MD</span>
+                                    <span class="platform-indicator booking" title="Booking.com">B</span>
+                                </div>
+                                <div class="conversation-content">
+                                    <div class="conversation-header">
+                                        <span class="conversation-name">Marie Dubois</span>
+                                        <span class="conversation-time">3h ago</span>
+                                    </div>
+                                    <div class="conversation-preview">
+                                        <span class="unread-dot"></span>
+                                        Bonjour! Do you have parking available near the property?
+                                    </div>
+                                    <div class="conversation-meta">
+                                        <span class="booking-badge">Jul 5-10</span>
+                                        <span class="guest-badge">Confirmed</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Direct Booking Conversation -->
+                            <div class="conversation-item unread" onclick="selectConversation(this, 'david')">
+                                <div class="conversation-avatar">
+                                    <span>DW</span>
+                                    <span class="platform-indicator direct" title="Direct">D</span>
+                                </div>
+                                <div class="conversation-content">
+                                    <div class="conversation-header">
+                                        <span class="conversation-name">David Wilson</span>
+                                        <span class="conversation-time">5h ago</span>
+                                    </div>
+                                    <div class="conversation-preview">
+                                        <span class="unread-dot"></span>
+                                        I'd like to book for a corporate stay. Do you offer...
+                                    </div>
+                                    <div class="conversation-meta">
+                                        <span class="booking-badge">Inquiry</span>
+                                        <span class="guest-badge inquiry">No booking</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Read Conversation -->
+                            <div class="conversation-item" onclick="selectConversation(this, 'sarah')">
+                                <div class="conversation-avatar">
+                                    <span>SC</span>
+                                    <span class="platform-indicator vrbo" title="VRBO">V</span>
+                                </div>
+                                <div class="conversation-content">
+                                    <div class="conversation-header">
+                                        <span class="conversation-name">Sarah Chen</span>
+                                        <span class="conversation-time">Yesterday</span>
+                                    </div>
+                                    <div class="conversation-preview">
+                                        Thank you so much! We had a wonderful stay. Will def...
+                                    </div>
+                                    <div class="conversation-meta">
+                                        <span class="booking-badge">Jun 15-18</span>
+                                        <span class="guest-badge completed">Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Older Conversation -->
+                            <div class="conversation-item" onclick="selectConversation(this, 'michael')">
+                                <div class="conversation-avatar">
+                                    <span>MB</span>
+                                    <span class="platform-indicator airbnb" title="Airbnb">A</span>
+                                </div>
+                                <div class="conversation-content">
+                                    <div class="conversation-header">
+                                        <span class="conversation-name">Michael Brown</span>
+                                        <span class="conversation-time">Jun 12</span>
+                                    </div>
+                                    <div class="conversation-preview">
+                                        Perfect, thanks for confirming the late checkout!
+                                    </div>
+                                    <div class="conversation-meta">
+                                        <span class="booking-badge">Jun 10-12</span>
+                                        <span class="guest-badge completed">Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Area -->
+                    <div class="chat-area">
+                        <!-- Chat Header -->
+                        <div class="chat-header">
+                            <div class="chat-header-info">
+                                <div class="chat-avatar">ER</div>
+                                <div class="chat-guest-info">
+                                    <div class="chat-guest-name">
+                                        Emily Rodriguez
+                                        <span class="platform-tag airbnb">Airbnb</span>
+                                    </div>
+                                    <div class="chat-guest-meta">
+                                        <span>Jun 21-24, 2024</span>
+                                        <span class="meta-separator">•</span>
+                                        <span>3 nights</span>
+                                        <span class="meta-separator">•</span>
+                                        <span class="status-upcoming">Arriving in 2 days</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-header-actions">
+                                <button class="chat-action-btn" onclick="showToast('Guest Profile', 'Opening guest profile...', 'info')" title="View Guest Profile">
+                                    👤
+                                </button>
+                                <button class="chat-action-btn" onclick="showToast('Booking Details', 'Opening booking details...', 'info')" title="View Booking">
+                                    📋
+                                </button>
+                                <button class="chat-action-btn" onclick="showToast('Call Guest', 'Initiating call...', 'info')" title="Call Guest">
+                                    📞
+                                </button>
+                                <button class="chat-action-btn" onclick="toggleChatMenu()" title="More Options">
+                                    ⋮
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages -->
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Date Separator -->
+                            <div class="chat-date-separator">
+                                <span>Today</span>
+                            </div>
+
+                            <!-- Incoming Message -->
+                            <div class="message incoming">
+                                <div class="message-avatar">ER</div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <p>Hi! I just received the booking confirmation. Really excited about our trip to Edinburgh!</p>
+                                    </div>
+                                    <div class="message-time">9:30 AM</div>
+                                </div>
+                            </div>
+
+                            <!-- Outgoing Message -->
+                            <div class="message outgoing">
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <p>Hello Emily! Welcome to PropertyFlow. We're thrilled to host you at 10 Leith Walk. 🏠</p>
+                                        <p>Check-in is at 3:00 PM. I'll send you the access instructions and key code the day before your arrival.</p>
+                                    </div>
+                                    <div class="message-time">9:45 AM <span class="message-status">✓✓</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Incoming Message -->
+                            <div class="message incoming">
+                                <div class="message-avatar">ER</div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <p>Perfect! That works great for us. We're landing at Edinburgh Airport around 1pm so should be there right on time.</p>
+                                    </div>
+                                    <div class="message-time">10:15 AM</div>
+                                </div>
+                            </div>
+
+                            <!-- Outgoing Message with Attachment -->
+                            <div class="message outgoing">
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <p>Great! Here are the check-in instructions and house guide:</p>
+                                        <div class="message-attachment">
+                                            <span class="attachment-icon">📄</span>
+                                            <div class="attachment-info">
+                                                <span class="attachment-name">Check-in Guide.pdf</span>
+                                                <span class="attachment-size">245 KB</span>
+                                            </div>
+                                            <button class="attachment-download">↓</button>
+                                        </div>
+                                    </div>
+                                    <div class="message-time">10:30 AM <span class="message-status">✓✓</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Incoming Message - Latest -->
+                            <div class="message incoming">
+                                <div class="message-avatar">ER</div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        <p>Thanks for the check-in instructions! One quick question - is there a good supermarket nearby? We'd like to pick up some groceries when we arrive.</p>
+                                    </div>
+                                    <div class="message-time">11:42 AM</div>
+                                </div>
+                            </div>
+
+                            <!-- Typing Indicator (hidden by default) -->
+                            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                                <div class="message-avatar">ER</div>
+                                <div class="typing-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Replies -->
+                        <div class="quick-replies">
+                            <span class="quick-replies-label">Quick replies:</span>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('Yes, there\\'s a Tesco Express just 2 minutes walk from the property!')">Nearby supermarket</button>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('Check-in is at 3:00 PM and checkout is at 10:00 AM.')">Check-in/out times</button>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('The WiFi password is included in the house guide I sent.')">WiFi info</button>
+                            <button class="quick-reply-btn" onclick="insertQuickReply('Free street parking is available. The nearest car park is on Leith Street.')">Parking info</button>
+                        </div>
+
+                        <!-- Message Input -->
+                        <div class="chat-input-area">
+                            <div class="chat-input-actions">
+                                <button class="input-action-btn" onclick="showToast('Attach File', 'Select a file to attach', 'info')" title="Attach file">
+                                    📎
+                                </button>
+                                <button class="input-action-btn" onclick="showToast('Templates', 'Opening message templates...', 'info')" title="Message templates">
+                                    📝
+                                </button>
+                                <button class="input-action-btn" onclick="showToast('AI Suggest', 'Generating AI response...', 'info')" title="AI-powered suggestion">
+                                    ✨
+                                </button>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <textarea
+                                    class="chat-input"
+                                    id="messageInput"
+                                    placeholder="Type your message..."
+                                    rows="1"
+                                    onkeydown="handleMessageKeydown(event)"
+                                ></textarea>
+                            </div>
+                            <button class="send-btn" onclick="sendMessage()" title="Send message">
+                                <span>Send</span>
+                                <span class="send-icon">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Guest Info Sidebar -->
+                    <div class="guest-info-sidebar">
+                        <div class="guest-profile-card">
+                            <div class="guest-profile-avatar">ER</div>
+                            <h4 class="guest-profile-name">Emily Rodriguez</h4>
+                            <p class="guest-profile-location">San Francisco, USA</p>
+                            <div class="guest-profile-badges">
+                                <span class="profile-badge verified">✓ Verified</span>
+                                <span class="profile-badge">★ 4.9 rating</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-summary-card">
+                            <h5>Booking Details</h5>
+                            <div class="booking-detail-row">
+                                <span class="detail-label">Check-in</span>
+                                <span class="detail-value">Jun 21, 2024 (3PM)</span>
+                            </div>
+                            <div class="booking-detail-row">
+                                <span class="detail-label">Check-out</span>
+                                <span class="detail-value">Jun 24, 2024 (10AM)</span>
+                            </div>
+                            <div class="booking-detail-row">
+                                <span class="detail-label">Guests</span>
+                                <span class="detail-value">2 adults</span>
+                            </div>
+                            <div class="booking-detail-row">
+                                <span class="detail-label">Total</span>
+                                <span class="detail-value highlight">£450</span>
+                            </div>
+                            <div class="booking-detail-row">
+                                <span class="detail-label">Platform</span>
+                                <span class="detail-value">
+                                    <span class="platform-tag airbnb">Airbnb</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="guest-notes-card">
+                            <div class="notes-header">
+                                <h5>Internal Notes</h5>
+                                <button class="add-note-btn" onclick="addNote()">+ Add</button>
+                            </div>
+                            <div class="notes-list">
+                                <div class="note-item">
+                                    <p>Guest mentioned they're celebrating anniversary - consider welcome card</p>
+                                    <span class="note-time">Added Jun 19</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions-card">
+                            <h5>Quick Actions</h5>
+                            <button class="quick-action-btn" onclick="showToast('Check-in Instructions', 'Sending automated check-in instructions...', 'success')">
+                                📧 Send Check-in Info
+                            </button>
+                            <button class="quick-action-btn" onclick="showToast('House Guide', 'Sending house guide...', 'success')">
+                                📖 Send House Guide
+                            </button>
+                            <button class="quick-action-btn" onclick="showToast('Review Request', 'Review request scheduled for checkout', 'success')">
+                                ⭐ Request Review
+                            </button>
+                            <button class="quick-action-btn danger" onclick="showToast('Report Issue', 'Opening issue report form...', 'info')">
+                                ⚠️ Report Issue
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: '✓', error: '✕', info: 'ℹ' };
+            toast.innerHTML = `
+                <span class="toast-icon">${icons[type] || icons.info}</span>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 5000);
+        }
+
+        // Tabs logic
+        (function initTabs() {
+            const tabButtons = Array.from(document.querySelectorAll('.tab-button[data-tab]'));
+            const tabPanels = Array.from(document.querySelectorAll('.tab-panel[data-tab-panel]'));
+
+            function activateTab(tabName, { moveFocus = false } = {}) {
+                tabButtons.forEach(btn => {
+                    const isActive = btn.dataset.tab === tabName;
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    btn.setAttribute('tabindex', isActive ? '0' : '-1');
+                    if (isActive && moveFocus) btn.focus();
+                });
+
+                tabPanels.forEach(panel => {
+                    const isActive = panel.dataset.tabPanel === tabName;
+                    if (isActive) {
+                        panel.removeAttribute('hidden');
+                    } else {
+                        panel.setAttribute('hidden', '');
+                    }
+                    panel.classList.toggle('active', isActive);
+                });
+            }
+
+            function getActiveIndex() {
+                return tabButtons.findIndex(btn => btn.getAttribute('aria-selected') === 'true');
+            }
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+                btn.addEventListener('keydown', (e) => {
+                    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+                    if (!keys.includes(e.key)) return;
+
+                    e.preventDefault();
+                    const currentIndex = Math.max(0, getActiveIndex());
+                    let nextIndex = currentIndex;
+
+                    if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+                    if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabButtons.length;
+                    if (e.key === 'Home') nextIndex = 0;
+                    if (e.key === 'End') nextIndex = tabButtons.length - 1;
+
+                    activateTab(tabButtons[nextIndex].dataset.tab, { moveFocus: true });
+                });
+            });
+
+            const initiallyActive = tabButtons.find(btn => btn.classList.contains('active')) || tabButtons[0];
+            if (initiallyActive) activateTab(initiallyActive.dataset.tab);
+        })();
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const overlay = document.querySelector('.mobile-nav-overlay');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+
+            overlay.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+        }
+
+        // Filter selection logic
+        function setFilter(type) {
+            // Update button states
+            document.querySelectorAll('.filter-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide custom date inputs
+            const customInputs = document.getElementById('customDateInputs');
+            if (type === 'custom') {
+                customInputs.style.display = 'flex';
+            } else {
+                customInputs.style.display = 'none';
+            }
+        }
+
+        // Download PDF function
+        function downloadPDF() {
+            const activeFilter = document.querySelector('.filter-button.active').textContent;
+            let dateRange = '';
+
+            if (activeFilter.includes('Custom')) {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                if (startDate && endDate) {
+                    dateRange = `from ${startDate} to ${endDate}`;
+                } else {
+                    showToast('Missing Dates', 'Please select both start and end dates', 'error');
+                    return;
+                }
+            } else {
+                dateRange = activeFilter.toLowerCase();
+            }
+
+            showToast('Download Started', `Generating PDF statement for ${dateRange}...`, 'success');
+        }
+
+        // Download CSV function
+        function downloadCSV() {
+            const activeFilter = document.querySelector('.filter-button.active').textContent;
+            showToast('Export Started', `Exporting CSV data for ${activeFilter.toLowerCase()}...`, 'info');
+        }
+
+        // Email statement function
+        function emailStatement() {
+            const activeFilter = document.querySelector('.filter-button.active').textContent;
+            showToast('Email Sent', `Statement will be sent to your registered email address.`, 'success');
+        }
+
+        // User Dropdown
+        function toggleUserDropdown() {
+            document.getElementById('userDropdown').classList.toggle('open');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dropdown = document.getElementById('userDropdown');
+            const avatar = document.querySelector('.user-avatar');
+            if (dropdown && avatar && !avatar.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('open');
+            }
+        });
+
+        // Platform toggle functions
+        function togglePlatform(platform, isEnabled) {
+            const platformNames = {
+                'airbnb': 'Airbnb',
+                'booking': 'Booking.com',
+                'vrbo': 'VRBO',
+                'expedia': 'Expedia',
+                'direct': 'Direct Booking',
+                'google': 'Google Vacation Rentals'
+            };
+
+            const row = event.target.closest('.platform-row');
+            const statusBadge = row.querySelector('.status-badge');
+
+            if (isEnabled) {
+                statusBadge.className = 'status-badge status-live';
+                statusBadge.textContent = 'Live';
+                row.classList.remove('platform-disabled');
+                showToast('Platform Enabled', `${platformNames[platform]} listing is now live`, 'success');
+            } else {
+                statusBadge.className = 'status-badge status-offline';
+                statusBadge.textContent = 'Offline';
+                row.classList.add('platform-disabled');
+                showToast('Platform Disabled', `${platformNames[platform]} listing has been paused`, 'info');
+            }
+
+            updatePlatformCount();
+        }
+
+        function syncPlatform(platform) {
+            const platformNames = {
+                'airbnb': 'Airbnb',
+                'booking': 'Booking.com',
+                'vrbo': 'VRBO',
+                'expedia': 'Expedia',
+                'direct': 'Direct Booking',
+                'google': 'Google Vacation Rentals'
+            };
+
+            showToast('Syncing...', `Synchronizing ${platformNames[platform]} calendar and pricing`, 'info');
+
+            // Simulate sync completion after 2 seconds
+            setTimeout(() => {
+                showToast('Sync Complete', `${platformNames[platform]} has been synchronized`, 'success');
+            }, 2000);
+        }
+
+        function enableAllPlatforms() {
+            const toggles = document.querySelectorAll('#panel-listings .toggle-switch input');
+            toggles.forEach(toggle => {
+                toggle.checked = true;
+                const row = toggle.closest('.platform-row');
+                const statusBadge = row.querySelector('.status-badge');
+                statusBadge.className = 'status-badge status-live';
+                statusBadge.textContent = 'Live';
+                row.classList.remove('platform-disabled');
+            });
+            showToast('All Platforms Enabled', 'Your property is now live on all platforms', 'success');
+            updatePlatformCount();
+        }
+
+        function disableAllPlatforms() {
+            const toggles = document.querySelectorAll('#panel-listings .toggle-switch input');
+            toggles.forEach(toggle => {
+                toggle.checked = false;
+                const row = toggle.closest('.platform-row');
+                const statusBadge = row.querySelector('.status-badge');
+                statusBadge.className = 'status-badge status-offline';
+                statusBadge.textContent = 'Offline';
+                row.classList.add('platform-disabled');
+            });
+            showToast('All Platforms Disabled', 'Your property has been paused on all platforms', 'info');
+            updatePlatformCount();
+        }
+
+        function syncAllPlatforms() {
+            showToast('Syncing All Platforms', 'Synchronizing calendar and pricing across all platforms...', 'info');
+
+            setTimeout(() => {
+                showToast('Sync Complete', 'All platforms have been synchronized successfully', 'success');
+            }, 3000);
+        }
+
+        function copyDirectLink() {
+            navigator.clipboard.writeText('https://propertyflow.com/p/10-leith-walk');
+            showToast('Link Copied', 'Direct booking link copied to clipboard', 'success');
+        }
+
+        function updatePlatformCount() {
+            const toggles = document.querySelectorAll('#panel-listings .toggle-switch input');
+            const enabledCount = Array.from(toggles).filter(t => t.checked).length;
+            const countDisplay = document.querySelector('#panel-listings .card-value');
+            if (countDisplay) {
+                countDisplay.textContent = enabledCount;
+            }
+        }
+
+        // Unified Inbox Functions
+        function filterConversations(filter, btn) {
+            // Update active filter button
+            document.querySelectorAll('.filter-chip').forEach(chip => chip.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Simulated filter behavior
+            const conversations = document.querySelectorAll('.conversation-item');
+            conversations.forEach(conv => {
+                if (filter === 'all') {
+                    conv.style.display = 'flex';
+                } else if (filter === 'unread') {
+                    conv.style.display = conv.classList.contains('unread') || conv.classList.contains('active') ? 'flex' : 'none';
+                } else if (filter === 'archived') {
+                    conv.style.display = 'none';
+                }
+            });
+
+            if (filter === 'archived') {
+                showToast('No Archived Messages', 'You don\'t have any archived conversations', 'info');
+            }
+        }
+
+        function selectConversation(element, guestId) {
+            // Update active conversation
+            document.querySelectorAll('.conversation-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            element.classList.remove('unread');
+
+            // Remove unread dot
+            const unreadDot = element.querySelector('.unread-dot');
+            if (unreadDot) unreadDot.remove();
+
+            // Update unread count in tab badge
+            const unreadCount = document.querySelectorAll('.conversation-item.unread').length;
+            const tabBadge = document.querySelector('.tab-badge');
+            if (tabBadge) {
+                tabBadge.textContent = unreadCount;
+                if (unreadCount === 0) {
+                    tabBadge.style.display = 'none';
+                }
+            }
+
+            showToast('Conversation Loaded', `Opened chat with ${element.querySelector('.conversation-name').textContent}`, 'info');
+        }
+
+        function insertQuickReply(text) {
+            const input = document.getElementById('messageInput');
+            input.value = text;
+            input.focus();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+
+            if (!message) {
+                showToast('Empty Message', 'Please type a message to send', 'error');
+                return;
+            }
+
+            // Add message to chat
+            const chatMessages = document.getElementById('chatMessages');
+            const newMessage = document.createElement('div');
+            newMessage.className = 'message outgoing';
+            newMessage.innerHTML = `
+                <div class="message-content">
+                    <div class="message-bubble">
+                        <p>${message}</p>
+                    </div>
+                    <div class="message-time">Just now <span class="message-status">✓</span></div>
+                </div>
+            `;
+            chatMessages.appendChild(newMessage);
+
+            // Clear input
+            input.value = '';
+
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // Simulate delivery confirmation
+            setTimeout(() => {
+                newMessage.querySelector('.message-status').textContent = '✓✓';
+                showToast('Message Sent', 'Your message has been delivered', 'success');
+            }, 1000);
+        }
+
+        function handleMessageKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function toggleChatMenu() {
+            showToast('More Options', 'Mark as unread, Archive, Block guest...', 'info');
+        }
+
+        function addNote() {
+            const note = prompt('Enter internal note about this guest:');
+            if (note) {
+                const notesList = document.querySelector('.notes-list');
+                const newNote = document.createElement('div');
+                newNote.className = 'note-item';
+                newNote.innerHTML = `
+                    <p>${note}</p>
+                    <span class="note-time">Added just now</span>
+                `;
+                notesList.appendChild(newNote);
+                showToast('Note Added', 'Internal note saved successfully', 'success');
+            }
+        }
+    </script>
+</main>
+</body>
+</html>

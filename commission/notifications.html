@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - PropertyFlow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+            background: #f9fafb;
+            color: #111827;
+        }
+
+        /* Role-based visibility */
+        body[data-role="landlord"] .admin-only {
+            display: none !important;
+        }
+
+        body[data-role="admin"] .landlord-only {
+            display: none !important;
+        }
+
+        /* Skip link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #2563eb;
+            color: white;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #6b7280;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .nav-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 150;
+        }
+
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            z-index: 200;
+            padding: 1.5rem;
+            transition: right 0.3s ease;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-nav.open {
+            right: 0;
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .mobile-nav-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: #374151;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .mobile-nav-links a:hover,
+        .mobile-nav-links a.active {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Main */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.625rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        .btn-text {
+            background: transparent;
+            color: #2563eb;
+            padding: 0.625rem 0.5rem;
+        }
+
+        .btn-text:hover {
+            background: #eff6ff;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.25rem;
+            background: white;
+            padding: 0.375rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .tab:hover {
+            color: #111827;
+        }
+
+        .tab.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .tab-count {
+            background: rgba(255,255,255,0.2);
+            padding: 0.125rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+
+        .tab:not(.active) .tab-count {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        /* Notification List */
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .notification-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 1.25rem;
+            display: flex;
+            gap: 1rem;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .notification-card:hover {
+            border-color: #d1d5db;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .notification-card.unread {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+
+        .notification-card.unread::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background: #2563eb;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .notification-card {
+            position: relative;
+        }
+
+        .notification-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.booking {
+            background: #dbeafe;
+        }
+
+        .notification-icon.payment {
+            background: #d1fae5;
+        }
+
+        .notification-icon.alert {
+            background: #fee2e2;
+        }
+
+        .notification-icon.document {
+            background: #fef3c7;
+        }
+
+        .notification-icon.message {
+            background: #e0e7ff;
+        }
+
+        .notification-icon.system {
+            background: #f3f4f6;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.375rem;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            font-size: 0.9375rem;
+        }
+
+        .notification-time {
+            font-size: 0.8125rem;
+            color: #6b7280;
+            white-space: nowrap;
+        }
+
+        .notification-body {
+            color: #6b7280;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .notification-meta {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.625rem;
+            background: #f3f4f6;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem 0.875rem;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .action-btn.primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: #1d4ed8;
+        }
+
+        .action-btn.secondary {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .action-btn.secondary:hover {
+            background: #e5e7eb;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-text {
+            color: #6b7280;
+        }
+
+        /* Date Separator */
+        .date-separator {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .date-separator::before,
+        .date-separator::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e5e7eb;
+        }
+
+        .date-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1 1 45%;
+            }
+
+            .notification-card {
+                flex-direction: column;
+            }
+
+            .notification-header {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <!-- Admin Navigation -->
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="toggleMobileMenu()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <div class="user-avatar" title="John Smith">JS</div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" onclick="toggleMobileMenu()"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+        <div class="mobile-nav-header">
+            <span class="logo">PROPERTYFLOW</span>
+            <button class="mobile-nav-close" onclick="toggleMobileMenu()" aria-label="Close menu">&times;</button>
+        </div>
+        <div class="mobile-nav-links admin-only">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            
+            
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+        </div>
+        <div class="mobile-nav-links landlord-only">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="properties.html">Properties</a>
+            
+            <a href="documents.html">Documents</a>
+            <a href="financials.html">Financials</a>
+            <a href="settings.html">Settings</a>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="container" id="main-content" role="main">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Notifications</h1>
+            <div class="header-actions">
+                <button class="btn btn-text">Mark all as read</button>
+                <button class="btn btn-secondary">Settings</button>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active">
+                All
+                <span class="tab-count">12</span>
+            </button>
+            <button class="tab">
+                Bookings
+                <span class="tab-count">5</span>
+            </button>
+            <button class="tab">
+                Payments
+                <span class="tab-count">3</span>
+            </button>
+            <button class="tab">
+                Alerts
+                <span class="tab-count">4</span>
+            </button>
+        </div>
+
+        <!-- Notification List -->
+        <div class="notification-list">
+            <!-- Today -->
+            <div class="date-separator">
+                <span class="date-label">Today</span>
+            </div>
+
+            <div class="notification-card unread">
+                <div class="notification-icon booking">📅</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">New booking received</div>
+                        <div class="notification-time">2 hours ago</div>
+                    </div>
+                    <div class="notification-body">
+                        James Thompson booked 10 Leith Walk for Dec 26-30, 2024 via Booking.com. Total: £680
+                    </div>
+                    <div class="notification-meta">
+                        <span class="meta-tag">📍 10 Leith Walk</span>
+                        <span class="meta-tag">4 nights</span>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="action-btn primary">View Booking</button>
+                        <button class="action-btn secondary">Message Guest</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-card unread">
+                <div class="notification-icon payment">💰</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Payout processed</div>
+                        <div class="notification-time">5 hours ago</div>
+                    </div>
+                    <div class="notification-body">
+                        Your weekly payout of £1,847.50 has been sent to your bank account ending in ****4521. Funds should arrive within 2-3 business days.
+                    </div>
+                    <div class="notification-actions">
+                        <button class="action-btn primary">View Statement</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-card unread">
+                <div class="notification-icon alert">⚠️</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Gas Safety Certificate expiring soon</div>
+                        <div class="notification-time">6 hours ago</div>
+                    </div>
+                    <div class="notification-body">
+                        The Gas Safety Certificate for 25 George Street expires on January 15, 2025. Please arrange an inspection to maintain compliance.
+                    </div>
+                    <div class="notification-meta">
+                        <span class="meta-tag">📍 25 George Street</span>
+                        <span class="meta-tag">22 days left</span>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="action-btn primary">Schedule Inspection</button>
+                        <button class="action-btn secondary">Dismiss</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yesterday -->
+            <div class="date-separator">
+                <span class="date-label">Yesterday</span>
+            </div>
+
+            <div class="notification-card">
+                <div class="notification-icon booking">📅</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Guest checked in</div>
+                        <div class="notification-time">Yesterday, 3:00 PM</div>
+                    </div>
+                    <div class="notification-body">
+                        Sarah Mitchell has checked in to 10 Leith Walk. Stay: Dec 23-25, 2024.
+                    </div>
+                    <div class="notification-meta">
+                        <span class="meta-tag">📍 10 Leith Walk</span>
+                        <span class="meta-tag">Airbnb</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-card">
+                <div class="notification-icon message">💬</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">New message from guest</div>
+                        <div class="notification-time">Yesterday, 11:30 AM</div>
+                    </div>
+                    <div class="notification-body">
+                        Emma Wilson: "Hi, just wanted to confirm the WiFi password. The one in the welcome pack doesn't seem to work. Thanks!"
+                    </div>
+                    <div class="notification-meta">
+                        <span class="meta-tag">📍 25 George Street</span>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="action-btn primary">Reply</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-card">
+                <div class="notification-icon document">📄</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Document uploaded successfully</div>
+                        <div class="notification-time">Yesterday, 9:15 AM</div>
+                    </div>
+                    <div class="notification-body">
+                        EPC Certificate for 42 Royal Mile has been uploaded and verified. Valid until February 2034.
+                    </div>
+                    <div class="notification-meta">
+                        <span class="meta-tag">📍 42 Royal Mile</span>
+                        <span class="meta-tag">EPC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earlier This Week -->
+            <div class="date-separator">
+                <span class="date-label">Earlier this week</span>
+            </div>
+
+            <div class="notification-card">
+                <div class="notification-icon payment">💰</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Booking payment received</div>
+                        <div class="notification-time">Dec 20, 2024</div>
+                    </div>
+                    <div class="notification-body">
+                        Payment of £1,120 received for Emma Wilson's booking at 25 George Street (Dec 23-30).
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-card">
+                <div class="notification-icon system">🔧</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Airbnb calendar synced</div>
+                        <div class="notification-time">Dec 19, 2024</div>
+                    </div>
+                    <div class="notification-body">
+                        All your Airbnb listings have been synced successfully. 3 new bookings imported.
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-card">
+                <div class="notification-icon alert">⚠️</div>
+                <div class="notification-content">
+                    <div class="notification-header">
+                        <div class="notification-title">Review reminder</div>
+                        <div class="notification-time">Dec 18, 2024</div>
+                    </div>
+                    <div class="notification-body">
+                        Don't forget to leave a review for Michael Brown who stayed at 10 Leith Walk. Reviews help build your reputation!
+                    </div>
+                    <div class="notification-actions">
+                        <button class="action-btn primary">Write Review</button>
+                        <button class="action-btn secondary">Skip</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Auto-detect admin mode from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const isAdmin = urlParams.get('admin') === 'true';
+        document.body.setAttribute('data-role', isAdmin ? 'admin' : 'landlord');
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+
+        // Mark notification as read on click
+        document.querySelectorAll('.notification-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.remove('unread');
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const overlay = document.querySelector('.mobile-nav-overlay');
+            const mobileNav = document.querySelector('.mobile-nav');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+
+            overlay.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', mobileNav.classList.contains('open'));
+        }
+    </script>
+</body>
+</html>

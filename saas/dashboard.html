@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PropertyFlow Technologies Ltd</title>
+    <style>
+        :root {
+            /* Primary - Blue */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-500: #2563eb;
+            --primary-600: #1d4ed8;
+            --primary-700: #1e40af;
+
+            /* Neutral - Gray */
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-400: #9ca3af;
+            --neutral-500: #6b7280;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+
+            /* Success - Green */
+            --success-50: #dcfce7;
+            --success-500: #059669;
+            --success-600: #047857;
+            --success-700: #166534;
+
+            /* Error - Red */
+            --error-50: #fef2f2;
+            --error-100: #fee2e2;
+            --error-500: #ef4444;
+            --error-600: #dc2626;
+            --error-700: #991b1b;
+
+            /* Warning - Amber */
+            --warning-50: #fef3c7;
+            --warning-100: #fde68a;
+            --warning-500: #f59e0b;
+            --warning-700: #92400e;
+
+            /* Purple */
+            --purple-50: #f3e8ff;
+            --purple-500: #9333ea;
+
+            /* Orange */
+            --orange-50: #ffedd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--neutral-50);
+            color: var(--neutral-900);
+        }
+
+        /* Model Toggle - Design Only */
+        .model-toggle-bar {
+            background: var(--warning-50);
+            border-bottom: 1px solid var(--warning-100);
+            padding: 0.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+        }
+
+        .model-toggle-bar span {
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        .model-toggle {
+            display: inline-flex;
+            background: white;
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+            border: 1px solid var(--neutral-200);
+            gap: 0.25rem;
+        }
+
+        .model-btn {
+            padding: 0.4rem 0.75rem;
+            border: none;
+            background: transparent;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--neutral-500);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .model-btn:hover {
+            color: var(--neutral-900);
+        }
+
+        .model-btn.active {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        /* Model-based visibility */
+        body[data-model="commission"] .subscription-only {
+            display: none !important;
+        }
+
+        body[data-model="subscription"] .commission-only {
+            display: none !important;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--neutral-200);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-500);
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--neutral-500);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            background: var(--neutral-100);
+            color: var(--neutral-900);
+        }
+
+        .nav-link.active {
+            background: var(--primary-50);
+            color: var(--primary-500);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--neutral-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-500);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--neutral-100);
+        }
+
+        .hamburger-icon {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            position: relative;
+        }
+
+        .hamburger-icon::before,
+        .hamburger-icon::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: #374151;
+            left: 0;
+        }
+
+        .hamburger-icon::before { top: -7px; }
+        .hamburger-icon::after { top: 7px; }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .mobile-nav.open { display: block; }
+
+        .mobile-nav-content {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 280px;
+            height: 100%;
+            background: white;
+            padding: 1.5rem;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .mobile-nav-close {
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: var(--neutral-100);
+            border-radius: 8px;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-nav-links .nav-link {
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        /* Focus States for Accessibility */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid #2563eb;
+            outline-offset: 2px;
+            background: var(--primary-50);
+        }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary-500);
+            color: white;
+            padding: 0.75rem 1rem;
+            z-index: 1000;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Improved Touch Targets */
+        .btn {
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .welcome p {
+            color: var(--neutral-500);
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--neutral-200);
+        }
+
+        .kpi-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .kpi-label {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+        }
+
+        .kpi-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .kpi-icon.blue { background: #dbeafe; }
+        .kpi-icon.green { background: #dcfce7; }
+        .kpi-icon.purple { background: #f3e8ff; }
+        .kpi-icon.orange { background: #ffedd5; }
+
+        .kpi-change {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .kpi-change.positive { color: #059669; }
+        .kpi-change.negative { color: #dc2626; }
+
+        /* Payout Card */
+        .payout-card {
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .payout-info h3 {
+            font-size: 0.875rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .payout-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .payout-date {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .payout-details {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .payout-detail {
+            text-align: center;
+        }
+
+        .payout-detail-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .payout-detail-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .payout-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary-500);
+        }
+
+        .btn-white:hover {
+            background: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .btn-primary {
+            background: var(--primary-500);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--neutral-700);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Properties Section */
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--neutral-200);
+            overflow: hidden;
+        }
+
+        .section-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--neutral-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Property List */
+        .property-list {
+            padding: 0;
+        }
+
+        .property-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .property-item:hover {
+            background: #f9fafb;
+        }
+
+        .property-item:last-child {
+            border-bottom: none;
+        }
+
+        .property-image {
+            width: 64px;
+            height: 48px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 1.25rem;
+        }
+
+        .property-info {
+            flex: 1;
+        }
+
+        .property-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-meta {
+            font-size: 0.8rem;
+            color: var(--neutral-500);
+        }
+
+        .property-stats {
+            text-align: right;
+            margin-right: 1rem;
+        }
+
+        .property-revenue {
+            font-weight: 700;
+            color: #059669;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-revenue-label {
+            font-size: 0.75rem;
+            color: var(--neutral-500);
+        }
+
+        .property-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-vacant {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .property-arrow {
+            color: #9ca3af;
+            font-size: 1.25rem;
+        }
+
+        .section-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .section-footer a {
+            color: var(--primary-500);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .section-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Activity Feed */
+        .activity-list {
+            padding: 0;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .activity-icon.booking { background: #dbeafe; }
+        .activity-icon.payout { background: #dcfce7; }
+        .activity-icon.alert { background: var(--warning-50); }
+        .activity-icon.document { background: #f3e8ff; }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-text strong {
+            font-weight: 600;
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: #9ca3af;
+        }
+
+        .activity-amount {
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .activity-amount.positive { color: #059669; }
+        .activity-amount.negative { color: #dc2626; }
+
+        /* Compliance Alert */
+        .compliance-alert {
+            background: #fffbeb;
+            border: 1px solid var(--warning-100);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .compliance-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--warning-50);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .compliance-content {
+            flex: 1;
+        }
+
+        .compliance-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .compliance-text {
+            font-size: 0.875rem;
+            color: var(--neutral-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .compliance-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .compliance-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            background: white;
+            border: 1px solid var(--warning-100);
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .compliance-action {
+            flex-shrink: 0;
+        }
+
+        /* Quick Stats - Fixed Rent */
+        .fixed-rent-summary {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            border-radius: 12px;
+            padding: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .fixed-rent-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .fixed-rent-title {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .fixed-rent-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .fixed-rent-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .fixed-rent-period {
+            font-size: 0.875rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .fixed-rent-stats {
+            display: flex;
+            gap: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .fixed-rent-stat {
+            text-align: center;
+        }
+
+        .fixed-rent-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .fixed-rent-stat-label {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 1100px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .payout-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .payout-details {
+                justify-content: center;
+            }
+
+            .payout-actions {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div class="mobile-nav-content">
+            <div class="mobile-nav-header">
+                <div class="logo">PROPERTYFLOW</div>
+                <button class="mobile-nav-close" aria-label="Close menu" onclick="closeMobileNav()">✕</button>
+            </div>
+            <nav class="mobile-nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="properties.html" class="nav-link">Properties</a>
+                <a href="bookings.html" class="nav-link">Bookings</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="financials.html" class="nav-link">Financials</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">PROPERTYFLOW</div>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="properties.html" class="nav-link">Properties</a>
+            <a href="bookings.html" class="nav-link">Bookings</a>
+            <a href="documents.html" class="nav-link">Documents</a>
+            <a href="financials.html" class="nav-link">Financials</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" onclick="openMobileNav()">
+            <span class="hamburger-icon"></span>
+        </button>
+
+        <div class="user-menu">
+            <div class="notification-icon">
+                <span>🔔</span>
+                <span class="notification-badge"></span>
+            </div>
+            <div class="user-avatar">JS</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="container" role="main">
+        <!-- Welcome -->
+        <div class="welcome">
+            <h1>Welcome back, John!</h1>
+            <p>Here's an overview of your property portfolio</p>
+        </div>
+
+        <!-- Compliance Alert - Subscription Only (Commission model = Admin handles) -->
+        <div class="compliance-alert subscription-only">
+            <div class="compliance-icon">⚠️</div>
+            <div class="compliance-content">
+                <h3 class="compliance-title">Action Required</h3>
+                <p class="compliance-text">Some documents need your attention to maintain compliance.</p>
+                <div class="compliance-items">
+                    <span class="compliance-badge">🔥 Gas Safety expiring in 35 days</span>
+                    <span class="compliance-badge">⚡ EICR missing for 1 property</span>
+                </div>
+            </div>
+            <div class="compliance-action">
+                <a href="documents.html" class="btn btn-secondary">View Documents</a>
+            </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">4</div>
+                        <div class="kpi-label">My Properties</div>
+                    </div>
+                    <div class="kpi-icon blue">🏠</div>
+                </div>
+                <div class="kpi-change positive">3 Active • 1 Vacant</div>
+            </div>
+
+            <div class="kpi-card subscription-only">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">£4,250</div>
+                        <div class="kpi-label">This Week's Revenue</div>
+                    </div>
+                    <div class="kpi-icon green">💰</div>
+                </div>
+                <div class="kpi-change positive">↑ 12% vs last week</div>
+            </div>
+
+            <div class="kpi-card commission-only">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">£3,400</div>
+                        <div class="kpi-label">This Week's Earnings</div>
+                    </div>
+                    <div class="kpi-icon green">💰</div>
+                </div>
+                <div class="kpi-change positive">After 20% commission</div>
+            </div>
+
+            <div class="kpi-card subscription-only">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">3</div>
+                        <div class="kpi-label">Platforms Synced</div>
+                    </div>
+                    <div class="kpi-icon purple">🔗</div>
+                </div>
+                <div class="kpi-change positive">Airbnb, Booking, VRBO</div>
+            </div>
+
+            <div class="kpi-card commission-only">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">£2,720</div>
+                        <div class="kpi-label">Next Payout</div>
+                    </div>
+                    <div class="kpi-icon purple">📅</div>
+                </div>
+                <div class="kpi-change">Monday, Dec 30</div>
+            </div>
+
+            <div class="kpi-card subscription-only">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">2</div>
+                        <div class="kpi-label">Docs Expiring Soon</div>
+                    </div>
+                    <div class="kpi-icon orange">📋</div>
+                </div>
+                <div class="kpi-change negative">Needs attention</div>
+            </div>
+
+            <div class="kpi-card commission-only">
+                <div class="kpi-header">
+                    <div>
+                        <div class="kpi-value">78%</div>
+                        <div class="kpi-label">Occupancy Rate</div>
+                    </div>
+                    <div class="kpi-icon orange">📊</div>
+                </div>
+                <div class="kpi-change positive">↑ 5% vs last month</div>
+            </div>
+        </div>
+
+        <!-- Connected Platforms Card - Subscription Model -->
+        <div class="payout-card subscription-only" style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+            <div class="payout-info">
+                <h3>Your Connected Platforms</h3>
+                <div class="payout-amount">3 Active</div>
+                <div class="payout-date">Calendar synced across all platforms</div>
+            </div>
+            <div class="payout-details">
+                <div class="payout-detail">
+                    <div class="payout-detail-value">12</div>
+                    <div class="payout-detail-label">Upcoming Bookings</div>
+                </div>
+                <div class="payout-detail">
+                    <div class="payout-detail-value">98%</div>
+                    <div class="payout-detail-label">Occupancy</div>
+                </div>
+                <div class="payout-detail">
+                    <div class="payout-detail-value">0</div>
+                    <div class="payout-detail-label">Conflicts</div>
+                </div>
+            </div>
+            <div class="payout-actions">
+                <a href="settings.html#connected" class="btn btn-white">Manage Connections</a>
+                <a href="settings.html#calendar" class="btn btn-outline">View Calendar</a>
+            </div>
+        </div>
+
+        <!-- Payout Card - Commission Model -->
+        <div class="payout-card commission-only">
+            <div class="payout-info">
+                <h3>Next Weekly Payout</h3>
+                <div class="payout-amount">£2,720</div>
+                <div class="payout-date">Monday, Dec 30 → Bank ****4521</div>
+            </div>
+            <div class="payout-details">
+                <div class="payout-detail">
+                    <div class="payout-detail-value">£3,400</div>
+                    <div class="payout-detail-label">Gross Revenue</div>
+                </div>
+                <div class="payout-detail">
+                    <div class="payout-detail-value">-£680</div>
+                    <div class="payout-detail-label">Commission (20%)</div>
+                </div>
+                <div class="payout-detail">
+                    <div class="payout-detail-value">£0</div>
+                    <div class="payout-detail-label">Expenses</div>
+                </div>
+            </div>
+            <div class="payout-actions">
+                <a href="financials.html" class="btn btn-white">View Statement</a>
+                <a href="financials.html" class="btn btn-outline">Payout History</a>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Properties List -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h3 class="section-title">Your Properties</h3>
+                        <p class="section-subtitle">Overview of all your managed properties</p>
+                    </div>
+                </div>
+                <div class="property-list">
+                    <a href="propertyDetail.html" class="property-item">
+                        <div class="property-image">🏠</div>
+                        <div class="property-info">
+                            <div class="property-name">10 Leith Walk, EH6 5AB</div>
+                            <div class="property-meta">Short-term Let • 3 Bed • Synced with Airbnb</div>
+                        </div>
+                        <div class="property-stats">
+                            <div class="property-revenue">£1,450/wk</div>
+                            <div class="property-revenue-label">This week</div>
+                        </div>
+                        <span class="property-status status-active">Active</span>
+                        <span class="property-arrow">→</span>
+                    </a>
+
+                    <a href="propertyDetail.html" class="property-item">
+                        <div class="property-image">🏠</div>
+                        <div class="property-info">
+                            <div class="property-name">5 Easter Road, EH7 5QA</div>
+                            <div class="property-meta">Short-term Let • 2 Bed • Synced with Airbnb</div>
+                        </div>
+                        <div class="property-stats">
+                            <div class="property-revenue">£980/wk</div>
+                            <div class="property-revenue-label">This week</div>
+                        </div>
+                        <span class="property-status status-active">Active</span>
+                        <span class="property-arrow">→</span>
+                    </a>
+
+                    <a href="propertyDetail.html" class="property-item">
+                        <div class="property-image">🏠</div>
+                        <div class="property-info">
+                            <div class="property-name">22 Ocean Drive, EH6 6JL</div>
+                            <div class="property-meta">Short-term Let • 2 Bed</div>
+                        </div>
+                        <div class="property-stats">
+                            <div class="property-revenue" style="color: var(--neutral-500);">—</div>
+                            <div class="property-revenue-label">No bookings</div>
+                        </div>
+                        <span class="property-status status-vacant">Vacant</span>
+                        <span class="property-arrow">→</span>
+                    </a>
+
+                    <a href="propertyDetail.html" class="property-item">
+                        <div class="property-image">🏠</div>
+                        <div class="property-info">
+                            <div class="property-name">8 Dalry Road, EH11 2AX</div>
+                            <div class="property-meta">Long-term Let • 1 Bed • Tenant: Sarah M.</div>
+                        </div>
+                        <div class="property-stats">
+                            <div class="property-revenue">£820/wk</div>
+                            <div class="property-revenue-label">This week</div>
+                        </div>
+                        <span class="property-status status-active">Active</span>
+                        <span class="property-arrow">→</span>
+                    </a>
+                </div>
+                <div class="section-footer">
+                    <a href="properties.html">View all properties →</a>
+                </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3 class="section-title">Recent Activity</h3>
+                </div>
+                <div class="activity-list">
+                    <!-- Subscription Model Activity -->
+                    <div class="activity-item subscription-only">
+                        <div class="activity-icon booking">🔄</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Calendar synced</strong> across all platforms</p>
+                            <span class="activity-time">Just now • 12 bookings updated</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-item subscription-only">
+                        <div class="activity-icon booking">📅</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>New booking</strong> from Airbnb</p>
+                            <span class="activity-time">10 Leith Walk • Dec 26-29</span>
+                        </div>
+                        <span class="activity-amount positive">+£520</span>
+                    </div>
+
+                    <div class="activity-item subscription-only">
+                        <div class="activity-icon payout" style="background: #dbeafe;">🔗</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>VRBO connected</strong> successfully</p>
+                            <span class="activity-time">Dec 20 • 2 properties linked</span>
+                        </div>
+                    </div>
+
+                    <!-- Commission Model Activity -->
+                    <div class="activity-item commission-only">
+                        <div class="activity-icon booking">📅</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>New booking</strong> at 10 Leith Walk</p>
+                            <span class="activity-time">Dec 26-29 • 3 nights</span>
+                        </div>
+                        <span class="activity-amount positive">+£520</span>
+                    </div>
+
+                    <div class="activity-item commission-only">
+                        <div class="activity-icon payout">💸</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Payout completed</strong></p>
+                            <span class="activity-time">Dec 19 • Bank ****4521</span>
+                        </div>
+                        <span class="activity-amount positive">+£2,890</span>
+                    </div>
+
+                    <div class="activity-item commission-only">
+                        <div class="activity-icon booking">📅</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Booking completed</strong> at 5 Easter Road</p>
+                            <span class="activity-time">Dec 18 • 4 nights</span>
+                        </div>
+                        <span class="activity-amount positive">+£680</span>
+                    </div>
+
+                    <!-- Subscription Only - Compliance alerts -->
+                    <div class="activity-item subscription-only">
+                        <div class="activity-icon alert">⚠️</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Gas Safety</strong> expiring soon</p>
+                            <span class="activity-time">5 Easter Road • 35 days left</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-item subscription-only">
+                        <div class="activity-icon document">📄</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>EPC Certificate</strong> uploaded</p>
+                            <span class="activity-time">Dec 15 • 10 Leith Walk</span>
+                        </div>
+                    </div>
+
+                    <div class="activity-item commission-only">
+                        <div class="activity-icon payout">💸</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Payout completed</strong></p>
+                            <span class="activity-time">Dec 12 • Bank ****4521</span>
+                        </div>
+                        <span class="activity-amount positive">+£3,120</span>
+                    </div>
+
+                    <div class="activity-item subscription-only">
+                        <div class="activity-icon booking">📅</div>
+                        <div class="activity-content">
+                            <p class="activity-text"><strong>Guest checked out</strong> from Booking.com</p>
+                            <span class="activity-time">5 Easter Road • 4 nights completed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="section-footer">
+                    <a href="settings.html">View all activity →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mobile Navigation
+        function openMobileNav() {
+            document.getElementById('mobileNav').classList.add('open');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileNav() {
+            document.getElementById('mobileNav').classList.remove('open');
+            document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+        }
+
+        // Close on backdrop click
+        document.getElementById('mobileNav')?.addEventListener('click', (e) => {
+            if (e.target.id === 'mobileNav') closeMobileNav();
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobileNav();
+        });
+
+        // Model Toggle (Design Only - Remove in Production)
+        document.querySelectorAll('.model-btn[data-model]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const model = btn.dataset.model;
+                document.body.setAttribute('data-model', model);
+                document.querySelectorAll('.model-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
